@@ -788,7 +788,8 @@ const PORTFOLIO_DATA = {
   // Programming profile links
   programmingProfiles: [
     { href: 'http://github.com/eqan', icon: 'fa-github', label: 'GitHub' },
-    { href: 'https://leetcode.com/eqan/', icon: 'fa-code', label: 'LeetCode' },
+    { href: 'https://neetcode.io/user/IonicBlaze749', icon: 'fa-code', label: 'NeetCode' },
+    { href: 'https://leetcode.com/eqan/', icon: 'fa-check-circle', label: 'LeetCode' },
     { href: 'https://www.hackerrank.com/eqanahmad123?hr_r=1', icon: 'fa-terminal', label: 'HackerRank' }
   ],
 

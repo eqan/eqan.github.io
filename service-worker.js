@@ -14,7 +14,7 @@
     './CSS/preview.css',
     './CSS/styles.css',
     './Font-Awesome/subset/font-awesome-subset.css',
-    './Font-Awesome/fonts/fontawesome-subset.woff2',
+    './Font-Awesome/fonts/fontawesome-subset.woff2?v=20',
     './JS/lib/bootstrap.bundle.min.js',
     './JS/init.js',
     './JS/lazy-loader.js',
