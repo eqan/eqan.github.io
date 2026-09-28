@@ -111,7 +111,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: 'modal-project-0',
-      img: './Assets/nuces-blocked-add-certificates.webp',
+      img: './Assets/nuces-blocked-landing.webp',
       title: 'NUCES BLOCKED',
       subtitle: 'A platform aimed to generate and decentralize verified academic portfolios worldwide.',
       tags: ['NEXT.js', 'React', 'GraphQL', 'Postgres', 'TypeORM', 'NEST.js', 'Solidity', 'Remix', 'Hardhat', 'Postman', 'Apollo', 'Python', 'Selenium', 'IPFS', 'Ethers.js', 'Vercel', 'React PDF'],
@@ -405,11 +405,11 @@ const PORTFOLIO_DATA = {
         </ul>
       `,
       images: [
+        { src: './Assets/nuces-blocked-landing.webp', alt: 'Nuces Blocked Landing', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
         { src: './Assets/nuces-blocked-add-certificates.webp', alt: 'Nuces Blocked Add Certificates', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing' },
         { src: './Assets/nuces-blocked-manage-certificates.webp', alt: 'Nuces Blocked Manage Certificates', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
         { src: './Assets/nuces-blocked-proposals.webp', alt: 'Nuces Blocked Proposals', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
         { src: './Assets/nuces-blocked-user-profiles.webp', alt: 'Nuces Blocked User Profiles', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
-        { src: './Assets/nuces-blocked-landing.webp', alt: 'Nuces Blocked Landing', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
         { src: './Assets/nuces-blocked-academic-portfolios.webp', alt: 'Nuces Blocked Academic Portfolios', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' }
       ]
     },
