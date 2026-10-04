@@ -67,6 +67,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Cloud',
       year: 2026,
+      dates: 'Jul 2026 – Aug 2026',
       status: 'Public',
       metrics: ['Redis-first', 'Helm + kind', 'SSE + Grafana']
     },
@@ -80,6 +81,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Quantum',
       year: 2026,
+      dates: 'Jul 2025 – Apr 2026',
       status: 'CES 2026',
       metrics: ['World Premiere', 'Quantum AI', 'CSE: QBTQ']
     },
@@ -93,6 +95,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Cloud',
       year: 2024,
+      dates: 'Jun 2023 – Jul 2024',
       status: 'Live',
       metrics: ['400K+ MAU', '60% cost cut', '$1M+ revenue']
     },
@@ -106,6 +109,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'AI',
       year: 2025,
+      dates: 'Sep 2024 – Apr 2025',
       status: 'Live',
       metrics: ['58% workload cut', '$2M pre-seed', '83% accuracy']
     },
@@ -119,6 +123,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Blockchain',
       year: 2023,
+      dates: 'Jan 2022 – Jun 2023',
       status: 'Award Winner',
       metrics: ['Top 50 / 20K', '80% authenticity', 'PM Innovation']
     },
@@ -132,6 +137,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Quantum',
       year: 2026,
+      dates: 'Jul 2025 – Apr 2026',
       status: 'Live',
       metrics: ['Multi-Quantum Backend', 'NLP → Code', '5+ Providers']
     },
@@ -145,6 +151,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'AI',
       year: 2025,
+      dates: 'Jul 2025 – Apr 2026',
       status: 'Live',
       metrics: ['Riipen Integrated', 'AI Assessments', 'Web Crawler']
     }
@@ -152,12 +159,12 @@ const PORTFOLIO_DATA = {
 
   // Regular projects (smaller cards)
   projects: [
-    { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, status: 'Open Source' },
-    { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, status: 'Open Source' },
-    { id: 'modal-project-1', img: './Assets/Netflix.webp', title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, status: 'Open Source' },
-    { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, status: 'Open Source' },
-    { id: 'modal-project-5', img: './Assets/Starvation-Predictor.webp', title: 'Starvation Analysis in Pakistan', subtitle: 'A desktop application that performs analysis and predicts starvation rates in Pakistan', tags: ['PYQT5', 'Distribution Models', 'Prediction Models', 'Regression Models', 'Data Science'], priority: 3, category: 'AI', year: 2021, status: 'Open Source' },
-    { id: 'modal-project-8', img: './Assets/IGI-Predator.webp', title: 'IGI Predator', subtitle: 'A bot that plays IGI game using Human Detection Model.', tags: ['Python', 'Machine Learning', 'OpenCV'], priority: 3, category: 'AI', year: 2021, status: 'Open Source' }
+    { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-1', img: './Assets/Netflix.webp', title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, dates: '2020', status: 'Open Source' },
+    { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-5', img: './Assets/Starvation-Predictor.webp', title: 'Starvation Analysis in Pakistan', subtitle: 'A desktop application that performs analysis and predicts starvation rates in Pakistan', tags: ['PYQT5', 'Distribution Models', 'Prediction Models', 'Regression Models', 'Data Science'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-8', img: './Assets/IGI-Predator.webp', title: 'IGI Predator', subtitle: 'A bot that plays IGI game using Human Detection Model.', tags: ['Python', 'Machine Learning', 'OpenCV'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' }
   ],
 
   // Project modal details

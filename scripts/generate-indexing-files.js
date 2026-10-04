@@ -71,6 +71,7 @@ function buildProjectSummaries(data) {
       subtitle: modal.subtitle || project.subtitle || '',
       category: project.category || '',
       year: project.year || '',
+      dates: project.dates || modal.dates || project.year || '',
       tags: modal.tags || project.tags || [],
       link: modal.link || '',
       details: stripHtml(modal.content || '')
@@ -78,6 +79,17 @@ function buildProjectSummaries(data) {
   });
 
   return uniqBy(projects, (project) => project.title);
+}
+
+function buildExperienceSummaries(data) {
+  return (data.experiences || []).map((experience) => ({
+    company: experience.title || '',
+    role: experience.role || '',
+    dates: experience.date || '',
+    metrics: experience.metrics || [],
+    highlights: (experience.highlights || []).map(stripHtml).filter(Boolean),
+    tech: experience.tech || []
+  }));
 }
 
 function buildProfileLinks(data) {
@@ -97,7 +109,8 @@ function buildProfileLinks(data) {
 
 function generateLlms(data) {
   const expertise = (data.expertise || []).map((item) => item.label);
-  const projects = buildProjectSummaries(data).slice(0, 10);
+  const projects = buildProjectSummaries(data);
+  const experiences = buildExperienceSummaries(data);
   const profiles = buildProfileLinks(data);
 
   const lines = [
@@ -121,7 +134,7 @@ function generateLlms(data) {
     '- About and positioning information',
     '- Services and expertise areas',
     '- Project case studies',
-    '- Experience highlights',
+    '- Company experience',
     '- Honors and education',
     '- Testimonials',
     '- Contact and profile links',
@@ -131,12 +144,25 @@ function generateLlms(data) {
     ...expertise.map((label) => `- ${label}`),
     '- MVP architecture and rapid product delivery',
     '',
-    '## Selected projects',
+    '## Company experience',
     ''
   ];
 
+  experiences.forEach((experience) => {
+    const headline = [experience.role, experience.company].filter(Boolean).join(' — ');
+    const dates = experience.dates ? ` (${experience.dates})` : '';
+    const metrics = experience.metrics.length ? ` Metrics: ${experience.metrics.join(', ')}.` : '';
+    const tech = experience.tech.length ? ` Stack: ${experience.tech.join(', ')}.` : '';
+    const highlights = experience.highlights.length
+      ? ` Highlights: ${experience.highlights.join('; ')}.`
+      : '';
+    lines.push(`- ${headline}${dates}.${metrics}${tech}${highlights}`);
+  });
+
+  lines.push('', '## Selected projects', '');
+
   projects.forEach((project) => {
-    const meta = [project.category, project.year].filter(Boolean).join(' | ');
+    const meta = [project.category, project.dates || project.year].filter(Boolean).join(' | ');
     const detail = project.details ? ` ${project.details}` : '';
     const tags = project.tags.length ? ` Stack: ${project.tags.slice(0, 8).join(', ')}.` : '';
     lines.push(`- ${project.title}${meta ? ` (${meta})` : ''}: ${project.subtitle}${tags}${detail}`);

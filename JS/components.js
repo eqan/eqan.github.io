@@ -130,11 +130,85 @@ const Components = {
     return html;
   },
 
-  projectCard: ({ id, img, title, subtitle, tags, priority, size, featured, category, year, status, metrics, renderIndex }) => {
+  MONTH_NAMES: {
+    jan: 'January', feb: 'February', mar: 'March', apr: 'April',
+    may: 'May', jun: 'June', jul: 'July', aug: 'August',
+    sep: 'September', oct: 'October', nov: 'November', dec: 'December'
+  },
+
+  parseDatePart: (part) => {
+    const value = String(part || '').trim();
+    if (!value) return null;
+    if (/present/i.test(value)) {
+      const now = new Date();
+      return { year: now.getFullYear(), month: now.getMonth(), present: true };
+    }
+
+    const monthMatch = value.match(/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})$/i);
+    if (monthMatch) {
+      return {
+        year: parseInt(monthMatch[2], 10),
+        month: Object.keys(Components.MONTH_NAMES).indexOf(monthMatch[1].slice(0, 3).toLowerCase())
+      };
+    }
+
+    const yearMatch = value.match(/^(\d{4})$/);
+    if (yearMatch) {
+      return { year: parseInt(yearMatch[1], 10), month: 0, yearOnly: true };
+    }
+
+    return null;
+  },
+
+  formatDateMeta: (dates, year) => {
+    const raw = String(dates || year || '').trim();
+    if (!raw) return null;
+
+    const range = raw.replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/gi, (match) => {
+      return Components.MONTH_NAMES[match.slice(0, 3).toLowerCase()] || match;
+    });
+
+    const parts = raw.split(/\s*[–—-]\s*/);
+    const start = Components.parseDatePart(parts[0]);
+    const end = Components.parseDatePart(parts[1] || parts[0]);
+    let duration = '';
+
+    if (start && end && !start.yearOnly && !end.yearOnly) {
+      const months = (end.year * 12 + end.month) - (start.year * 12 + start.month) + 1;
+      if (months > 0) {
+        const years = Math.floor(months / 12);
+        const leftover = months % 12;
+        if (years && leftover) duration = `${years} yr${years > 1 ? 's' : ''} ${leftover} mo`;
+        else if (years) duration = `${years} year${years > 1 ? 's' : ''}`;
+        else duration = `${months} month${months > 1 ? 's' : ''}`;
+      }
+    } else if (start && end && start.yearOnly && end.yearOnly && end.year > start.year) {
+      const span = end.year - start.year + 1;
+      duration = `${span} year${span > 1 ? 's' : ''}`;
+    }
+
+    return { range, duration };
+  },
+
+  dateMetaHtml: (dates, year, className = 'project-dates') => {
+    const meta = Components.formatDateMeta(dates, year);
+    if (!meta) return '';
+    const durationHtml = meta.duration
+      ? `<span class="${className}-duration">${meta.duration}</span>`
+      : '';
+    return `
+      <div class="${className}">
+        <span class="${className}-range">${meta.range}</span>
+        ${durationHtml}
+      </div>`;
+  },
+
+  projectCard: ({ id, img, title, subtitle, tags, priority, size, featured, category, year, dates, status, metrics, renderIndex }) => {
     const skillPillsHtml = Components.formatSkillPills(tags, featured ? 6 : 4);
     const isPriorityImage = featured && renderIndex < 4;
     const imageLoading = isPriorityImage ? 'eager' : 'lazy';
     const imageFetchPriority = isPriorityImage ? 'high' : 'auto';
+    const dateHtml = Components.dateMetaHtml(dates, year);
 
     const metricsHtml = Array.isArray(metrics) && metrics.length
       ? `<div class="project-metrics">${metrics.map(m => `<span class="project-metric">${m}</span>`).join('')}</div>`
@@ -152,10 +226,10 @@ const Components = {
       ? `<div class="project-badges">${featuredHtml}${statusHtml}</div>`
       : '';
 
-    const metaHtml = (category || year)
+    const metaHtml = (category || dateHtml)
       ? `<div class="project-card-meta">
           ${category ? `<span class="project-category">${category}</span>` : ''}
-          ${year ? `<span class="project-year">${year}</span>` : ''}
+          ${dateHtml}
         </div>`
       : '';
 
@@ -342,8 +416,9 @@ const Components = {
     return tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('');
   },
 
-  projectModal: (id, { title, subtitle, tags, content, images, link }) => {
+  projectModal: (id, { title, subtitle, tags, content, images, link, dates, year }) => {
     const formattedTags = Components.formatTags(tags);
+    const dateHtml = Components.dateMetaHtml(dates, year, 'project-modal-dates');
     const linkHtml = link
       ? `<a href="${link}" target="_blank" class="project-modal-visit"><i class="fa fa-external-link"></i><span>Visit project</span></a>`
       : '';
@@ -366,6 +441,7 @@ const Components = {
             <article class="project-article">
               <header class="project-modal-hero">
                 <span class="project-modal-eyebrow project-modal-eyebrow--inline">Project Case Study</span>
+                ${dateHtml}
                 ${titleHtml}
                 <p class="project-modal-subtitle" id="${id}-label">${subtitle}</p>
                 <div class="project-modal-meta-row">
@@ -391,8 +467,21 @@ const Components = {
     </div>`;
   },
 
-  allProjectModals: (modals) => 
-    Object.entries(modals).map(([id, data]) => Components.projectModal(id, data)).join('\n'),
+  allProjectModals: (modals, projects = []) => {
+    const extrasById = Object.fromEntries(
+      projects
+        .filter((project) => project.id)
+        .map((project) => [project.id, { dates: project.dates, year: project.year }])
+    );
+
+    return Object.entries(modals).map(([id, data]) =>
+      Components.projectModal(id, {
+        ...data,
+        dates: data.dates || extrasById[id]?.dates,
+        year: data.year || extrasById[id]?.year
+      })
+    ).join('\n');
+  },
 
   projectImageDialog: () => `
     <div class="project-image-dialog-overlay" id="project-image-dialog" aria-hidden="true">
@@ -660,7 +749,10 @@ const Components = {
     // Render project modals
     const modalsContainer = document.getElementById('modals-container');
     if (modalsContainer) {
-      modalsContainer.innerHTML = this.allProjectModals(data.projectModals) + this.projectImageDialog();
+      modalsContainer.innerHTML = this.allProjectModals(data.projectModals, [
+        ...(data.featuredProjects || []),
+        ...(data.projects || [])
+      ]) + this.projectImageDialog();
     }
 
     // Render profile modals
