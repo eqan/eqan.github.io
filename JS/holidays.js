@@ -3,11 +3,9 @@
  * Kuwaiti Algorithm converts Gregorian → Hijri to detect Ramadan & Eid (works for any year).
  * Astronomical new moon calculation detects Diwali (Kartik Amavasya, Oct–Nov).
  * Fixed-date holidays: Christmas Dec 20-26, Halloween, Valentine's, New Year.
- * Plays a one-time celebration animation on page load if today is a holiday.
+ * Plays a celebration animation on every page visit if today is a holiday.
  */
 (function() {
-  if (sessionStorage.getItem('holiday-played')) return;
-
   var today = new Date();
   var todayStr = today.getFullYear() + '-' +
     String(today.getMonth() + 1).padStart(2, '0') + '-' +
@@ -271,12 +269,20 @@
     ramadan:   buildRamadan
   };
 
+  function notifyHolidayFinished() {
+    if (window.__holidayFinished) return;
+    window.__holidayFinished = true;
+    document.documentElement.classList.remove('holiday-pending');
+    window.dispatchEvent(new CustomEvent('holiday:finished'));
+  }
+
   /* ---- Play animation ---- */
   function play(type) {
-    sessionStorage.setItem('holiday-played', '1');
-
     var info = HOLIDAYS[type];
-    if (!info) return;
+    if (!info) {
+      notifyHolidayFinished();
+      return;
+    }
 
     var overlay = document.createElement('div');
     overlay.className = 'holiday-overlay holiday-' + type;
@@ -290,7 +296,10 @@
     if (builders[type]) builders[type](overlay);
 
     setTimeout(function() { overlay.classList.add('fade-out'); }, 4500);
-    setTimeout(function() { if (overlay.parentNode) overlay.remove(); }, 5800);
+    setTimeout(function() {
+      if (overlay.parentNode) overlay.remove();
+      notifyHolidayFinished();
+    }, 5800);
   }
 
   /* ---- Fetch from Nager.Date API (Easter only — date varies yearly) ---- */
@@ -310,7 +319,8 @@
         var t = detectType(todayList[j].name);
         if (t) { play(t); return; }
       }
-    });
+      notifyHolidayFinished();
+    }).catch(notifyHolidayFinished);
   }
 
   /* ---- Entry point — runs once after full page load ---- */
@@ -331,11 +341,9 @@
   /*
   // TESTING: uncomment to cycle through all animations with 5s gap
   function testAll() {
-    sessionStorage.removeItem('holiday-played');
     var types = ['christmas','easter','eid','halloween','diwali','newyear','valentine','ramadan'];
     types.forEach(function(type, i) {
       setTimeout(function() {
-        sessionStorage.removeItem('holiday-played');
         play(type);
       }, i * 5000);
     });

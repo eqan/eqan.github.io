@@ -208,9 +208,18 @@ ready(function () {
   var overlay = document.querySelector('.theme-transition-overlay');
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll('.preview-theme'));
 
-  setTimeout(function() {
-    if (themesContainer) themesContainer.classList.add('attention');
-  }, 500);
+  function revealThemeSwitcher() {
+    document.documentElement.classList.remove('holiday-pending');
+    if (!themesContainer || themesContainer.classList.contains('attention')) return;
+    themesContainer.classList.add('attention');
+  }
+
+  if (document.documentElement.classList.contains('holiday-pending')) {
+    window.addEventListener('holiday:finished', revealThemeSwitcher, { once: true });
+    setTimeout(revealThemeSwitcher, 9000);
+  } else {
+    setTimeout(revealThemeSwitcher, 500);
+  }
 
   themeButtons.forEach(function(button) {
     var currentTheme = themeLink ? themeLink.getAttribute('href') : '';

@@ -582,6 +582,12 @@
 .preview-color-pink-black { background: linear-gradient(135deg, #f8a2d5 50%, #000 50%); }
 .preview-color-blue-black { background: linear-gradient(135deg, #9fbbff 50%, #000 50%); }
 
+html.holiday-pending .preview-themes {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Initial attention animation */
 .preview-themes.attention {
   animation: theme-attention 0.6s ease-out;

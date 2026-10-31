@@ -80,8 +80,8 @@
     document.body.appendChild(script);
   }
 
-  if (sessionStorage.getItem('holiday-played')) return;
   if (canHaveLocalHoliday() || isEasterWindow()) {
+    document.documentElement.classList.add('holiday-pending');
     loadHolidayAssets();
   }
 })();
