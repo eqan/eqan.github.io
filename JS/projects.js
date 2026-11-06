@@ -67,24 +67,29 @@
       item.classList.add('is-revealed');
     }
 
+    function shouldRevealItem(rect, viewportHeight) {
+      return rect.top < viewportHeight - 72 || rect.bottom < viewportHeight * 0.4;
+    }
+
     function revealReachedItems() {
       var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
       items.forEach(function (item) {
         if (item.classList.contains('is-revealed')) return;
-        if (item.getBoundingClientRect().top < viewportHeight + 80) revealItem(item);
+        if (shouldRevealItem(item.getBoundingClientRect(), viewportHeight)) revealItem(item);
       });
     }
 
     /* Scroll-reveal stagger using IntersectionObserver */
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         entries.forEach(function (entry) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          if (entry.isIntersecting || shouldRevealItem(entry.boundingClientRect, viewportHeight)) {
             revealItem(entry.target);
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0, rootMargin: '80px 0px' });
+      }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
 
       items.forEach(function (item) { observer.observe(item); });
     }

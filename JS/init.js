@@ -104,13 +104,18 @@
     reveal(sections[0]);
     setActive(sections[0]);
 
+    function shouldReveal(rect, viewportHeight) {
+      if (rect.top < 0 || rect.bottom <= 0) return true;
+      return rect.top < viewportHeight * 0.78;
+    }
+
     function revealReachedSections() {
       var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
       var active = sections[0];
 
       sections.forEach(function (section) {
         var rect = section.getBoundingClientRect();
-        if (rect.top < viewportHeight) reveal(section);
+        if (shouldReveal(rect, viewportHeight)) reveal(section);
         if (rect.top < viewportHeight * 0.55 && rect.bottom > 0) active = section;
       });
 
@@ -134,13 +139,14 @@
 
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         entries.forEach(function (entry) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          if (entry.isIntersecting || shouldReveal(entry.boundingClientRect, viewportHeight)) {
             reveal(entry.target);
           }
         });
         revealReachedSections();
-      }, { rootMargin: '25% 0px', threshold: 0 });
+      }, { rootMargin: '0px 0px -22% 0px', threshold: 0.08 });
 
       sections.forEach(function (section) {
         observer.observe(section);
