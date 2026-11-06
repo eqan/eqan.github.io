@@ -762,6 +762,8 @@ const Components = {
         this.profileModal('programming-profile-modal', 'Programming Profiles', data.programmingProfiles) +
         this.profileModal('freelance-profile-modal', 'Freelance Profiles', data.freelanceProfiles);
     }
+
+    window.dispatchEvent(new CustomEvent('portfolio:content-ready'));
   }
 };
 

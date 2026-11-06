@@ -80,20 +80,11 @@
     loadScript('./JS/projects.js');
   }
 
-  window.addEventListener('load', function () {
-    var projects = document.getElementById('section-05');
-    if (!projects) return;
-
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        if (entries.some(function (entry) { return entry.isIntersecting; })) {
-          observer.disconnect();
-          loadProjects();
-        }
-      }, { rootMargin: '500px 0px' });
-      observer.observe(projects);
-    } else {
-      idle(loadProjects, 2500);
-    }
+  window.addEventListener('portfolio:content-ready', function () {
+    idle(loadProjects, 200);
   });
+  if (document.getElementById('projects-container') &&
+      document.querySelector('.projects-bento')) {
+    idle(loadProjects, 200);
+  }
 })();

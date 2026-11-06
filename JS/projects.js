@@ -63,23 +63,36 @@
       });
     });
 
+    function revealItem(item) {
+      item.classList.add('is-revealed');
+    }
+
+    function revealReachedItems() {
+      var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach(function (item) {
+        if (item.classList.contains('is-revealed')) return;
+        if (item.getBoundingClientRect().top < viewportHeight + 80) revealItem(item);
+      });
+    }
+
     /* Scroll-reveal stagger using IntersectionObserver */
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry, index) {
-          if (entry.isIntersecting) {
-            setTimeout(function () {
-              entry.target.classList.add('is-revealed');
-            }, index * 70);
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            revealItem(entry.target);
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0, rootMargin: '80px 0px' });
 
       items.forEach(function (item) { observer.observe(item); });
-    } else {
-      items.forEach(function (item) { item.classList.add('is-revealed'); });
     }
+
+    window.addEventListener('scroll', revealReachedItems, { passive: true });
+    if ('onscrollend' in window) window.addEventListener('scrollend', revealReachedItems);
+    revealReachedItems();
+    setTimeout(revealReachedItems, 400);
 
     /* Pointer-based tilt on hover (desktop only) */
     var supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -113,9 +126,18 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  var started = false;
+  function start() {
+    if (started) return;
+    if (!document.querySelector('.projects-bento')) return;
+    started = true;
     init();
   }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('portfolio:content-ready', start);
 })();

@@ -104,31 +104,51 @@
     reveal(sections[0]);
     setActive(sections[0]);
 
-    if ('IntersectionObserver' in window) {
-      var visibleSections = {};
+    function revealReachedSections() {
+      var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      var active = sections[0];
 
+      sections.forEach(function (section) {
+        var rect = section.getBoundingClientRect();
+        if (rect.top < viewportHeight) reveal(section);
+        if (rect.top < viewportHeight * 0.55 && rect.bottom > 0) active = section;
+      });
+
+      if (active && Date.now() > suppressNavObserverUntil) setActive(active);
+    }
+
+    var scrollRaf = 0;
+    function onScroll() {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        revealReachedSections();
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', revealReachedSections);
+    window.addEventListener('orientationchange', revealReachedSections);
+    if ('onscrollend' in window) window.addEventListener('scrollend', revealReachedSections);
+    window.addEventListener('portfolio:content-ready', revealReachedSections);
+
+    if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            visibleSections[entry.target.id] = entry.target;
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             reveal(entry.target);
-          } else if (entry.target.id) {
-            delete visibleSections[entry.target.id];
           }
         });
-
-        var active = sections.find(function (section) {
-          return visibleSections[section.id];
-        });
-        if (active && Date.now() > suppressNavObserverUntil) setActive(active);
-      }, { rootMargin: '0px 0px -20% 0px', threshold: 0.08 });
+        revealReachedSections();
+      }, { rootMargin: '25% 0px', threshold: 0 });
 
       sections.forEach(function (section) {
         observer.observe(section);
       });
-    } else {
-      sections.forEach(reveal);
     }
+
+    revealReachedSections();
+    setTimeout(revealReachedSections, 300);
   });
 
   ready(function () {
