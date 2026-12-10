@@ -58,6 +58,20 @@ const PORTFOLIO_DATA = {
   // Featured projects (large cards)
   featuredProjects: [
     {
+      id: 'modal-project-sentinel-r',
+      img: './Assets/Sentinel-R-Field-Guide.png',
+      title: 'Sentinel-R',
+      subtitle: 'A simulation-first autonomous inspection robot project, paired with an interactive field guide that connects robotics theory to its ROS 2 build.',
+      tags: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'Robotics', 'URDF/Xacro', 'ros2_control', 'Nav2', 'SLAM Toolbox'],
+      priority: 1,
+      size: 'full',
+      category: 'Robotics',
+      year: 2026,
+      dates: 'Dec 2026 – Present',
+      status: 'In Progress',
+      metrics: ['9-chapter field guide', 'ROS 2 Jazzy', 'Simulation first']
+    },
+    {
       id: 'modal-project-dispatch',
       img: './Assets/fleetdispatcher.webp',
       title: 'Dispatch Mission Control',
@@ -169,6 +183,34 @@ const PORTFOLIO_DATA = {
 
   // Project modal details
   projectModals: {
+    'modal-project-sentinel-r': {
+      title: 'Sentinel-R',
+      subtitle: 'A simulation-first autonomous inspection robot and a project-led field guide for learning the concepts, math and ROS 2 tooling behind it.',
+      tags: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'URDF/Xacro', 'ros2_control', 'Nav2', 'SLAM Toolbox', 'Robotics'],
+      link: 'https://github.com/eqan/Sentinel-R',
+      content: `
+        <blockquote>
+          <h3>Project Overview</h3>
+          <ul>
+            <li>Developing a simulated autonomous inspection robot around a <strong>differential-drive base</strong>, with a roadmap for sensing, navigation, perception and active inspection</li>
+            <li>Built a nine-chapter interactive field guide that connects robotics concepts and math to incremental Sentinel-R checkpoints</li>
+            <li>Verified the development environment with <strong>ROS 2 Jazzy</strong> and <strong>Gazebo Harmonic</strong>; robot packages and the first build checkpoint are planned next</li>
+          </ul>
+        </blockquote>
+        <h3>Field Guide</h3>
+        <ul>
+          <li><strong>Learn in build order</strong> — ROS 2 graph, robot model, coordinate frames, drive, sensors, navigation, camera perception, active inspection and evaluation</li>
+          <li><strong>Connect theory to implementation</strong> — each chapter pairs diagrams, equations, course material and a project checkpoint</li>
+          <li><strong>Keep evidence and progress</strong> — lessons include build checkpoints, troubleshooting prompts and saved progress</li>
+        </ul>
+        <h3>Planned Robot Stack</h3>
+        <p>The roadmap targets URDF/Xacro, ros2_control, Gazebo Harmonic, SLAM Toolbox and Nav2. Planned packages separate robot description, simulation, control, state estimation, navigation, perception and inspection behavior.</p>
+        <p><a href="https://eqanahmad.com/Sentinel-R/" target="_blank" rel="noopener noreferrer">Open the Sentinel-R Field Guide <i class="fa fa-external-link"></i></a></p>
+      `,
+      images: [
+        { src: './Assets/Sentinel-R-Field-Guide.png', alt: 'Sentinel-R Field Guide hero page' }
+      ]
+    },
     'modal-project-dispatch': {
       title: 'Dispatch Mission Control',
       subtitle: 'A full-stack logistics dispatch platform built as a Bun monorepo with atomic Redis workflows, asynchronous optimization, and production-style Kubernetes observability.',
