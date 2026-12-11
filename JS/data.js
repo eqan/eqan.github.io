@@ -67,7 +67,7 @@ const PORTFOLIO_DATA = {
       size: 'full',
       category: 'Robotics',
       year: 2026,
-      dates: 'Dec 2026 – Present',
+      dates: 'Nov 2026 – Present',
       status: 'In Progress',
       metrics: ['9-chapter field guide', 'ROS 2 Jazzy', 'Simulation first']
     },
