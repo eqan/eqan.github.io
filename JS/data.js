@@ -168,12 +168,26 @@ const PORTFOLIO_DATA = {
       dates: 'Jul 2025 – Apr 2026',
       status: 'Live',
       metrics: ['Riipen Integrated', 'AI Assessments', 'Web Crawler']
+    },
+    {
+      id: 'modal-project-twintiles',
+      img: './Assets/twintiles-linux.webp',
+      title: 'TwinTiles',
+      subtitle: 'One keyboard-driven tiling workflow on two operating systems: reproducible Linux and Windows workstations built from small, fast tools.',
+      tags: ['Linux', 'Windows', 'dwm', 'komorebi', 'X11', 'PowerShell', 'Shell', 'AutoHotkey'],
+      priority: 2,
+      size: 'full',
+      category: 'Tools',
+      year: 2026,
+      dates: 'Oct 2022 – Present',
+      status: 'Open Source',
+      metrics: ['Linux + Windows', 'Tiling WMs', 'Scripted setup']
     }
   ],
 
   // Regular projects (smaller cards)
   projects: [
-    { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
+    // { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-1', img: './Assets/Netflix.webp', title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, dates: '2020', status: 'Open Source' },
     { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, dates: '2021', status: 'Open Source' },
@@ -243,6 +257,43 @@ const PORTFOLIO_DATA = {
       images: [
         { src: './Assets/fleetdispatcher.webp', alt: 'Fleetdispatcher', basis: '50%' },
         { src: './Assets/fleetdispatcher-grafana-dashboard.webp', alt: 'Fleetdispatcher Grafana Dashboard', basis: '50%' }
+      ]
+    },
+    'modal-project-twintiles': {
+      title: 'TwinTiles',
+      subtitle: 'The same keyboard-first, tiling desktop engineered twice: on Arch and Artix Linux, and on Windows.',
+      tags: ['Arch Linux', 'Artix', 'OpenRC', 'systemd', 'X11', 'dwm', 'Windows', 'komorebi', 'PowerShell', 'AutoHotkey', 'WezTerm', 'Neovim', 'C', 'Shell'],
+      link: 'https://github.com/eqan/linux-dotfiles',
+      content: `
+        <blockquote>
+          <h3>Key Highlights</h3>
+          <ul>
+            <li>Built <strong>keyboard-driven tiling workstations</strong> for both Linux and Windows, each set up by script</li>
+            <li>Favoured <strong>small, fast programs</strong> over heavier default apps and desktop suites</li>
+          </ul>
+        </blockquote>
+        <h3>Linux</h3>
+        <ul>
+          <li>Supports fresh installs on <strong>Arch with systemd</strong> or <strong>Artix with OpenRC</strong></li>
+          <li>Ships locally built <strong>dwm, st, dmenu and dwmblocks</strong>, desktop scripts and a custom clipboard history</li>
+          <li>Includes browser and file-picker settings, plus login and boot setup</li>
+        </ul>
+        <h3>Windows</h3>
+        <ul>
+          <li>One-command PowerShell installer built around the <strong>komorebi</strong> tiling window manager, <strong>WezTerm</strong> and Neovim</li>
+          <li>Adds <strong>Vim keys outside the terminal</strong> through an AutoHotkey layer</li>
+          <li>Replaces default tools with focused alternatives for search, screenshots, photos and media</li>
+          <li>Applies update policy and optional debloat and battery power settings</li>
+        </ul>
+        <h3>Source</h3>
+        <ul>
+          <li><a href="https://github.com/eqan/linux-dotfiles" target="_blank" rel="noopener noreferrer">Linux setup <i class="fa fa-external-link"></i></a></li>
+          <li><a href="https://github.com/eqan/dotfiles-windows" target="_blank" rel="noopener noreferrer">Windows setup <i class="fa fa-external-link"></i></a></li>
+        </ul>
+      `,
+      images: [
+        { src: './Assets/twintiles-linux.webp', alt: 'TwinTiles Linux desktop running dwm', basis: '50%' },
+        { src: './Assets/twintiles-windows.webp', alt: 'TwinTiles Windows desktop tiled with komorebi', basis: '50%' }
       ]
     },
     'modal-project-super': {
@@ -486,28 +537,28 @@ const PORTFOLIO_DATA = {
       <p>This project was built for educational purposes and has no relationship with Netflix or any other video streaming service.</p>`,
       images: [{ src: './Assets/Netflix.webp', alt: 'Netflix', link: 'https://github.com/eqan/Netflix-In-CSharp' }]
     },
-    'modal-project-2': {
-      title: 'Material Awesome',
-      subtitle: 'Linux Window manager & Desktop Environment Alternative',
-      tags: ['Lua', 'Process Management', 'Desktop Development'],
-      link: 'https://github.com/eqan/material-awesome',
-      content: `
-      <blockquote>
-        <h3>Systems Engineering</h3>
-        <ul>
-          <li>Extended an AwesomeWM configuration into a near-desktop Linux environment using <strong>Lua</strong> and native widget composition</li>
-          <li>Kept idle memory usage under approximately <strong>300MB</strong> while preserving a rich daily-driver experience</li>
-          <li>Balanced performance and usability through tiled layouts, panels, Rofi menus, and Vim-style keyboard shortcuts</li>
-        </ul>
-      </blockquote>
-      <h3>Platform Features</h3>
-      <ul>
-        <li><strong>Native widgets</strong> — wifi, weather, volume, brightness, battery, and workflow utilities without heavy external desktop shells</li>
-        <li><strong>Lightweight stack</strong> — replaced heavier third-party utilities with Picom, policykit, clipboard, and lockscreen modules</li>
-        <li><strong>Theme consistency</strong> — coordinated GTK/Qt styling so the environment felt cohesive rather than pieced together</li>
-      </ul>`,
-      images: [{ src: './Assets/Material-Awesome.webp', alt: 'Material Awesome', link: 'https://github.com/eqan/material-awesome' }]
-    },
+    // 'modal-project-2': {
+    //   title: 'Material Awesome',
+    //   subtitle: 'Linux Window manager & Desktop Environment Alternative',
+    //   tags: ['Lua', 'Process Management', 'Desktop Development'],
+    //   link: 'https://github.com/eqan/material-awesome',
+    //   content: `
+    //   <blockquote>
+    //     <h3>Systems Engineering</h3>
+    //     <ul>
+    //       <li>Extended an AwesomeWM configuration into a near-desktop Linux environment using <strong>Lua</strong> and native widget composition</li>
+    //       <li>Kept idle memory usage under approximately <strong>300MB</strong> while preserving a rich daily-driver experience</li>
+    //       <li>Balanced performance and usability through tiled layouts, panels, Rofi menus, and Vim-style keyboard shortcuts</li>
+    //     </ul>
+    //   </blockquote>
+    //   <h3>Platform Features</h3>
+    //   <ul>
+    //     <li><strong>Native widgets</strong> — wifi, weather, volume, brightness, battery, and workflow utilities without heavy external desktop shells</li>
+    //     <li><strong>Lightweight stack</strong> — replaced heavier third-party utilities with Picom, policykit, clipboard, and lockscreen modules</li>
+    //     <li><strong>Theme consistency</strong> — coordinated GTK/Qt styling so the environment felt cohesive rather than pieced together</li>
+    //   </ul>`,
+    //   images: [{ src: './Assets/Material-Awesome.webp', alt: 'Material Awesome', link: 'https://github.com/eqan/material-awesome' }]
+    // },
     'modal-project-3': {
       title: 'Instagram Re-Imagened',
       subtitle: 'A C# desktop Instagram clone with localized T-SQL backend and custom flat UI.',
