@@ -170,18 +170,18 @@ const PORTFOLIO_DATA = {
       metrics: ['Riipen Integrated', 'AI Assessments', 'Web Crawler']
     },
     {
-      id: 'modal-project-twintiles',
-      img: './Assets/twintiles-linux.webp',
-      title: 'TwinTiles',
-      subtitle: 'One keyboard-driven tiling workflow on two operating systems: reproducible Linux and Windows workstations built from small, fast tools.',
-      tags: ['Linux', 'Windows', 'dwm', 'komorebi', 'X11', 'PowerShell', 'Shell', 'AutoHotkey'],
+      id: 'modal-project-tritile',
+      img: './Assets/tritile-linux.webp',
+      title: 'TriTile',
+      subtitle: 'One keyboard-driven tiling workflow on three operating systems: reproducible Linux, Windows and macOS workstations built from small, fast tools.',
+      tags: ['Linux', 'Windows', 'macOS', 'dwm', 'komorebi', 'AeroSpace', 'X11', 'PowerShell', 'Shell', 'AutoHotkey'],
       priority: 2,
       size: 'full',
       category: 'Tools',
       year: 2026,
       dates: 'Oct 2022 – Present',
       status: 'Open Source',
-      metrics: ['Linux + Windows', 'Tiling WMs', 'Scripted setup']
+      metrics: ['Linux + Win + macOS', 'Tiling WMs', 'Scripted setup']
     }
   ],
 
@@ -259,16 +259,16 @@ const PORTFOLIO_DATA = {
         { src: './Assets/fleetdispatcher-grafana-dashboard.webp', alt: 'Fleetdispatcher Grafana Dashboard', basis: '50%' }
       ]
     },
-    'modal-project-twintiles': {
-      title: 'TwinTiles',
-      subtitle: 'The same keyboard-first, tiling desktop engineered twice: on Arch and Artix Linux, and on Windows.',
-      tags: ['Arch Linux', 'Artix', 'OpenRC', 'systemd', 'X11', 'dwm', 'Windows', 'komorebi', 'PowerShell', 'AutoHotkey', 'WezTerm', 'Neovim', 'C', 'Shell'],
+    'modal-project-tritile': {
+      title: 'TriTile',
+      subtitle: 'The same keyboard-first, tiling desktop engineered three times: on Arch and Artix Linux, on Windows and on macOS.',
+      tags: ['Arch Linux', 'Artix', 'OpenRC', 'systemd', 'X11', 'dwm', 'Windows', 'komorebi', 'PowerShell', 'AutoHotkey', 'WezTerm', 'macOS', 'AeroSpace', 'Homebrew', 'zsh', 'Neovim', 'C', 'Shell'],
       link: 'https://github.com/eqan/linux-dotfiles',
       content: `
         <blockquote>
           <h3>Key Highlights</h3>
           <ul>
-            <li>Built <strong>keyboard-driven tiling workstations</strong> for both Linux and Windows, each set up by script</li>
+            <li>Built <strong>keyboard-driven tiling workstations</strong> for Linux, Windows and macOS, each set up by script</li>
             <li>Favoured <strong>small, fast programs</strong> over heavier default apps and desktop suites</li>
           </ul>
         </blockquote>
@@ -285,15 +285,24 @@ const PORTFOLIO_DATA = {
           <li>Replaces default tools with focused alternatives for search, screenshots, photos and media</li>
           <li>Applies update policy and optional debloat and battery power settings</li>
         </ul>
+        <h3>macOS</h3>
+        <ul>
+          <li>One install script that sets up <strong>Homebrew</strong> and packages from a Brewfile, backing up files before replacing them</li>
+          <li>Tiles with <strong>AeroSpace</strong>, mirroring the Windows komorebi key bindings where macOS allows</li>
+          <li>Keeps zsh, Neovim and lf configuration in the repository</li>
+          <li><em>The macOS image is an illustrative example <a href="https://i.redd.it/s8f1mvfdrxnd1.png" target="_blank" rel="noopener noreferrer">from Reddit</a>, not this setup</em></li>
+        </ul>
         <h3>Source</h3>
         <ul>
           <li><a href="https://github.com/eqan/linux-dotfiles" target="_blank" rel="noopener noreferrer">Linux setup <i class="fa fa-external-link"></i></a></li>
           <li><a href="https://github.com/eqan/dotfiles-windows" target="_blank" rel="noopener noreferrer">Windows setup <i class="fa fa-external-link"></i></a></li>
+          <li><a href="https://github.com/eqan/macos-config" target="_blank" rel="noopener noreferrer">macOS setup <i class="fa fa-external-link"></i></a></li>
         </ul>
       `,
       images: [
-        { src: './Assets/twintiles-linux.webp', alt: 'TwinTiles Linux desktop running dwm', basis: '50%' },
-        { src: './Assets/twintiles-windows.webp', alt: 'TwinTiles Windows desktop tiled with komorebi', basis: '50%' }
+        { src: './Assets/tritile-linux.webp', alt: 'TriTile Linux desktop running dwm', basis: '33%' },
+        { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '33%' },
+        { src: './Assets/tritile-macos.webp', alt: 'Example of a tiled macOS desktop (image from Reddit)', basis: '33%' }
       ]
     },
     'modal-project-super': {
