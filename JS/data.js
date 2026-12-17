@@ -173,7 +173,7 @@ const PORTFOLIO_DATA = {
       id: 'modal-project-tritile',
       img: './Assets/tritile-linux.webp',
       title: 'TriTile',
-      subtitle: 'One keyboard-driven tiling workflow on three operating systems: reproducible Linux, Windows and macOS workstations built from small, fast tools.',
+      subtitle: 'Inspired by the Unix philosophy: one keyboard-driven tiling workflow on Linux, Windows and macOS, built from small, focused tools.',
       tags: ['Linux', 'Windows', 'macOS', 'dwm', 'komorebi', 'AeroSpace', 'X11', 'PowerShell', 'Shell', 'AutoHotkey'],
       priority: 2,
       size: 'full',
@@ -261,13 +261,14 @@ const PORTFOLIO_DATA = {
     },
     'modal-project-tritile': {
       title: 'TriTile',
-      subtitle: 'The same keyboard-first, tiling desktop engineered three times: on Arch and Artix Linux, on Windows and on macOS.',
+      subtitle: 'Motivated by the Unix philosophy of small, focused tools: one keyboard-first, tiling desktop on Arch and Artix Linux, Windows and macOS.',
       tags: ['Arch Linux', 'Artix', 'OpenRC', 'systemd', 'X11', 'dwm', 'Windows', 'komorebi', 'PowerShell', 'AutoHotkey', 'WezTerm', 'macOS', 'AeroSpace', 'Homebrew', 'zsh', 'Neovim', 'C', 'Shell'],
       link: 'https://github.com/eqan/linux-dotfiles',
       content: `
         <blockquote>
           <h3>Key Highlights</h3>
           <ul>
+            <li>Driven by the <strong>Unix philosophy</strong>: small programs that each do one job well, combined into a complete system</li>
             <li>Built <strong>keyboard-driven tiling workstations</strong> for Linux, Windows and macOS, each set up by script</li>
             <li>Favoured <strong>small, fast programs</strong> over heavier default apps and desktop suites</li>
           </ul>
@@ -290,7 +291,6 @@ const PORTFOLIO_DATA = {
           <li>One install script that sets up <strong>Homebrew</strong> and packages from a Brewfile, backing up files before replacing them</li>
           <li>Tiles with <strong>AeroSpace</strong>, mirroring the Windows komorebi key bindings where macOS allows</li>
           <li>Keeps zsh, Neovim and lf configuration in the repository</li>
-          <li><em>The macOS image is an illustrative example <a href="https://i.redd.it/s8f1mvfdrxnd1.png" target="_blank" rel="noopener noreferrer">from Reddit</a>, not this setup</em></li>
         </ul>
         <h3>Source</h3>
         <ul>
@@ -300,9 +300,8 @@ const PORTFOLIO_DATA = {
         </ul>
       `,
       images: [
-        { src: './Assets/tritile-linux.webp', alt: 'TriTile Linux desktop running dwm', basis: '33%' },
-        { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '33%' },
-        { src: './Assets/tritile-macos.webp', alt: 'Example of a tiled macOS desktop (image from Reddit)', basis: '33%' }
+        { src: './Assets/tritile-linux.webp', alt: 'TriTile Linux desktop running dwm', basis: '50%' },
+        { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '50%' }
       ]
     },
     'modal-project-super': {
