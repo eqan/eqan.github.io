@@ -301,7 +301,8 @@ const PORTFOLIO_DATA = {
       `,
       images: [
         { src: './Assets/tritile-linux.webp', alt: 'TriTile Linux desktop running dwm', basis: '50%' },
-        { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '50%' }
+        { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '50%' },
+        { src: './Assets/tritile-macos.webp', alt: 'TriTile macOS desktop with tiled WezTerm windows', basis: '50%' }
       ]
     },
     // 'modal-project-super': {
