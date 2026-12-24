@@ -141,20 +141,20 @@ const PORTFOLIO_DATA = {
       status: 'Award Winner',
       metrics: ['Top 50 / 20K', '80% authenticity', 'PM Innovation']
     },
-    {
-      id: 'modal-project-super',
-      img: './Assets/Super-Hero.webp',
-      title: 'Super™',
-      subtitle: 'The ChatGPT of Quantum Computing — a revolutionary AI that bridges natural language problem descriptions, quantum and supercomputing technologies, and commercialized solutions.',
-      tags: ['NEXT.js', 'React', 'Python', 'Gurobi', 'QuEra', 'Amazon Braket', 'IonQ', 'NVIDIA CUDA-Q', 'Dwave', 'NLP', 'LLM', 'Quantum Computing', 'REST APIs', 'WebSockets'],
-      priority: 2,
-      size: 'full',
-      category: 'Quantum',
-      year: 2026,
-      dates: 'Jul 2025 – Apr 2026',
-      status: 'Live',
-      metrics: ['Multi-Quantum Backend', 'NLP → Code', '5+ Providers']
-    },
+    // {
+    //   id: 'modal-project-super',
+    //   img: './Assets/Super-Hero.webp',
+    //   title: 'Super™',
+    //   subtitle: 'The ChatGPT of Quantum Computing — a revolutionary AI that bridges natural language problem descriptions, quantum and supercomputing technologies, and commercialized solutions.',
+    //   tags: ['NEXT.js', 'React', 'Python', 'Gurobi', 'QuEra', 'Amazon Braket', 'IonQ', 'NVIDIA CUDA-Q', 'Dwave', 'NLP', 'LLM', 'Quantum Computing', 'REST APIs', 'WebSockets'],
+    //   priority: 2,
+    //   size: 'full',
+    //   category: 'Quantum',
+    //   year: 2026,
+    //   dates: 'Jul 2025 – Apr 2026',
+    //   status: 'Live',
+    //   metrics: ['Multi-Quantum Backend', 'NLP → Code', '5+ Providers']
+    // },
     {
       id: 'modal-project-akito',
       img: './Assets/Akito-Talent.webp',
@@ -190,7 +190,7 @@ const PORTFOLIO_DATA = {
     // { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-1', img: './Assets/Netflix.webp', title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, dates: '2020', status: 'Open Source' },
-    { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, dates: '2021', status: 'Open Source' },
+    // { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-5', img: './Assets/Starvation-Predictor.webp', title: 'Starvation Analysis in Pakistan', subtitle: 'A desktop application that performs analysis and predicts starvation rates in Pakistan', tags: ['PYQT5', 'Distribution Models', 'Prediction Models', 'Regression Models', 'Data Science'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' },
     { id: 'modal-project-8', img: './Assets/IGI-Predator.webp', title: 'IGI Predator', subtitle: 'A bot that plays IGI game using Human Detection Model.', tags: ['Python', 'Machine Learning', 'OpenCV'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' }
   ],
@@ -304,41 +304,41 @@ const PORTFOLIO_DATA = {
         { src: './Assets/tritile-windows.webp', alt: 'TriTile Windows desktop tiled with komorebi', basis: '50%' }
       ]
     },
-    'modal-project-super': {
-      title: 'Super™',
-      subtitle: 'The ChatGPT of Quantum Computing — a revolutionary AI that bridges natural language problem descriptions, quantum and supercomputing technologies, and commercialized solutions.',
-      tags: ['NEXT.js', 'React', 'Python', 'Gurobi', 'QuEra', 'Amazon Braket', 'IonQ', 'NVIDIA CUDA-Q', 'Dwave', 'NLP', 'LLM', 'Quantum Computing', 'REST APIs', 'WebSockets'],
-      link: 'https://superq.co/',
-      content: `
-        <blockquote>
-          <h3>Key Highlights</h3>
-          <ul>
-            <li>Architected <strong>CES 2026 World Premiere</strong> product surfaces for a consumer quantum/supercomputing platform connected to <strong>CSE: QBTQ</strong></li>
-            <li>Built React/Tailwind product interfaces, Node.js service flows, and Python orchestration that bridged natural language requests with real quantum providers</li>
-            <li>Integrated backends including <strong>IonQ, QuEra, Amazon Braket, D-Wave, NVIDIA CUDA-Q, and Quanfluence</strong> for execution, monitoring, and result retrieval</li>
-          </ul>
-        </blockquote>
-        <h3>Product & Experience</h3>
-        <ul>
-          <li><strong>Natural-language optimization</strong> — transforms business constraints into solver-ready workflows</li>
-          <li><strong>Code generation</strong> — converts prompts into executable optimization logic and Python/Gurobi-style workflows</li>
-          <li><strong>Optimization dashboards</strong> — visualizes outcomes for planning and high-stakes decision support</li>
-          <li><strong>Deep-tech UX</strong> — makes advanced quantum and supercomputing concepts approachable through familiar consumer-style interfaces</li>
-        </ul>
-        <h3>Platform Depth</h3>
-        <ul>
-          <li><strong>Provider orchestration</strong> — handles execution routing, job monitoring, and retrieval across multiple quantum backends</li>
-          <li><strong>Internal admin surfaces</strong> — dashboards for regional user stats, solved problems, password resets, DB lookup, and partner-facing operational visibility</li>
-          <li><strong>Reliability & security</strong> — informed by AI-assisted security testing across backend and PWA surfaces, covering auth, billing, prompt-injection, CSP, CORS, and logging posture</li>
-        </ul>
-      `,
-      images: [
-        { src: './Assets/Super-Hero.webp', alt: 'Super Hero', basis: '100%' },
-        { src: './Assets/Super-Home.webp', alt: 'Super Home', basis: '50%' },
-        { src: './Assets/Super-Viz.webp', alt: 'Super Viz', basis: '50%' },
-        { src: './Assets/Super-Code.webp', alt: 'Super Code', basis: '100%' }
-      ]
-    },
+    // 'modal-project-super': {
+    //   title: 'Super™',
+    //   subtitle: 'The ChatGPT of Quantum Computing — a revolutionary AI that bridges natural language problem descriptions, quantum and supercomputing technologies, and commercialized solutions.',
+    //   tags: ['NEXT.js', 'React', 'Python', 'Gurobi', 'QuEra', 'Amazon Braket', 'IonQ', 'NVIDIA CUDA-Q', 'Dwave', 'NLP', 'LLM', 'Quantum Computing', 'REST APIs', 'WebSockets'],
+    //   link: 'https://superq.co/',
+    //   content: `
+    //     <blockquote>
+    //       <h3>Key Highlights</h3>
+    //       <ul>
+    //         <li>Architected <strong>CES 2026 World Premiere</strong> product surfaces for a consumer quantum/supercomputing platform connected to <strong>CSE: QBTQ</strong></li>
+    //         <li>Built React/Tailwind product interfaces, Node.js service flows, and Python orchestration that bridged natural language requests with real quantum providers</li>
+    //         <li>Integrated backends including <strong>IonQ, QuEra, Amazon Braket, D-Wave, NVIDIA CUDA-Q, and Quanfluence</strong> for execution, monitoring, and result retrieval</li>
+    //       </ul>
+    //     </blockquote>
+    //     <h3>Product & Experience</h3>
+    //     <ul>
+    //       <li><strong>Natural-language optimization</strong> — transforms business constraints into solver-ready workflows</li>
+    //       <li><strong>Code generation</strong> — converts prompts into executable optimization logic and Python/Gurobi-style workflows</li>
+    //       <li><strong>Optimization dashboards</strong> — visualizes outcomes for planning and high-stakes decision support</li>
+    //       <li><strong>Deep-tech UX</strong> — makes advanced quantum and supercomputing concepts approachable through familiar consumer-style interfaces</li>
+    //     </ul>
+    //     <h3>Platform Depth</h3>
+    //     <ul>
+    //       <li><strong>Provider orchestration</strong> — handles execution routing, job monitoring, and retrieval across multiple quantum backends</li>
+    //       <li><strong>Internal admin surfaces</strong> — dashboards for regional user stats, solved problems, password resets, DB lookup, and partner-facing operational visibility</li>
+    //       <li><strong>Reliability & security</strong> — informed by AI-assisted security testing across backend and PWA surfaces, covering auth, billing, prompt-injection, CSP, CORS, and logging posture</li>
+    //     </ul>
+    //   `,
+    //   images: [
+    //     { src: './Assets/Super-Hero.webp', alt: 'Super Hero', basis: '100%' },
+    //     { src: './Assets/Super-Home.webp', alt: 'Super Home', basis: '50%' },
+    //     { src: './Assets/Super-Viz.webp', alt: 'Super Viz', basis: '50%' },
+    //     { src: './Assets/Super-Code.webp', alt: 'Super Code', basis: '100%' }
+    //   ]
+    // },
     'modal-project-chatqlm': {
       title: 'ChatQLM',
       subtitle: 'The world\'s first consumer app powered by quantum and supercomputing. Solve complex decisions in natural language — CES 2026 World Premiere.',
@@ -567,29 +567,29 @@ const PORTFOLIO_DATA = {
     //   </ul>`,
     //   images: [{ src: './Assets/Material-Awesome.webp', alt: 'Material Awesome', link: 'https://github.com/eqan/material-awesome' }]
     // },
-    'modal-project-3': {
-      title: 'Instagram Re-Imagened',
-      subtitle: 'A C# desktop Instagram clone with localized T-SQL backend and custom flat UI.',
-      tags: ['XML', 'C#', 'T-SQL'],
-      link: 'https://github.com/eqan/Instagram-ReImagened',
-      content: `
-        <blockquote>
-          <h3>Desktop App Showcase</h3>
-          <ul>
-            <li>Shipped an Instagram-style <strong>WinForms client</strong> on SQL Server LocalDB with a purpose-built ER-modeled schema</li>
-            <li>Implemented posts, stories, likes, bookmarks, search, profiles, following flows, and activity notifications</li>
-            <li>Designed a custom flat UI with dark/light themes and desktop-native interaction patterns</li>
-          </ul>
-        </blockquote>
-        <h3>Backend Design</h3>
-        <ul>
-          <li><strong>T-SQL stored procedures</strong> — used routines like <strong>Check_UserName</strong> and <strong>Check_Password</strong> for auth workflows</li>
-          <li><strong>Dynamic per-user tables</strong> — provisioned post, story, like, and bookmark data at signup for localized desktop persistence experiments</li>
-          <li><strong>SQL-first product thinking</strong> — strengthened schema design and backend modeling instincts later reused in production .NET systems</li>
-        </ul>
-      `,
-      images: [{ src: './Assets/Instagram.webp', alt: 'Instagram', link: 'https://github.com/eqan/Instagram-ReImagened' }]
-    },
+    // 'modal-project-3': {
+    //   title: 'Instagram Re-Imagened',
+    //   subtitle: 'A C# desktop Instagram clone with localized T-SQL backend and custom flat UI.',
+    //   tags: ['XML', 'C#', 'T-SQL'],
+    //   link: 'https://github.com/eqan/Instagram-ReImagened',
+    //   content: `
+    //     <blockquote>
+    //       <h3>Desktop App Showcase</h3>
+    //       <ul>
+    //         <li>Shipped an Instagram-style <strong>WinForms client</strong> on SQL Server LocalDB with a purpose-built ER-modeled schema</li>
+    //         <li>Implemented posts, stories, likes, bookmarks, search, profiles, following flows, and activity notifications</li>
+    //         <li>Designed a custom flat UI with dark/light themes and desktop-native interaction patterns</li>
+    //       </ul>
+    //     </blockquote>
+    //     <h3>Backend Design</h3>
+    //     <ul>
+    //       <li><strong>T-SQL stored procedures</strong> — used routines like <strong>Check_UserName</strong> and <strong>Check_Password</strong> for auth workflows</li>
+    //       <li><strong>Dynamic per-user tables</strong> — provisioned post, story, like, and bookmark data at signup for localized desktop persistence experiments</li>
+    //       <li><strong>SQL-first product thinking</strong> — strengthened schema design and backend modeling instincts later reused in production .NET systems</li>
+    //     </ul>
+    //   `,
+    //   images: [{ src: './Assets/Instagram.webp', alt: 'Instagram', link: 'https://github.com/eqan/Instagram-ReImagened' }]
+    // },
     'modal-project-4': {
       title: 'BKrypt',
       subtitle: 'Blockchain transaction service',
