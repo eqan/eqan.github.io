@@ -92,10 +92,10 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
 
       items.forEach(function (item) { observer.observe(item); });
+    } else {
+      items.forEach(revealItem);
     }
 
-    window.addEventListener('scroll', revealReachedItems, { passive: true });
-    if ('onscrollend' in window) window.addEventListener('scrollend', revealReachedItems);
     revealReachedItems();
     setTimeout(revealReachedItems, 400);
 

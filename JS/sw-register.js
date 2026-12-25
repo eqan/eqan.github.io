@@ -148,7 +148,8 @@
     var data = portfolioData();
     if (!data) return [];
     return collectAssetUrls((data.featuredProjects || []).concat(data.projects || []), function (project) {
-      return project && project.img;
+      /* Responsive cards are cached on load, once the browser picks a size. */
+      return project && !project.imgWidths && project.img;
     });
   }
 

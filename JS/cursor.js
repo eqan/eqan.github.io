@@ -87,20 +87,35 @@
     }
   }
 
+  /* The loop only runs while the ring is catching up with the pointer. */
+  var rafId = 0;
+
+  function startAnimation() {
+    if (!rafId) rafId = requestAnimationFrame(animate);
+  }
+
   function animate() {
+    rafId = 0;
     ringX += (mouseX - ringX) * RING_EASE;
     ringY += (mouseY - ringY) * RING_EASE;
+
+    var settled = Math.abs(mouseX - ringX) < 0.1 && Math.abs(mouseY - ringY) < 0.1;
+    if (settled) {
+      ringX = mouseX;
+      ringY = mouseY;
+    }
 
     /* Pure translate — visual rotate/scale lives on the inner glyph */
     dot.style.transform = 'translate(' + mouseX + 'px, ' + mouseY + 'px)';
     ring.style.transform = 'translate(' + ringX + 'px, ' + ringY + 'px)';
 
-    requestAnimationFrame(animate);
+    if (!settled) startAnimation();
   }
 
   document.addEventListener('mousemove', function(e) {
     mouseX = e.clientX;
     mouseY = e.clientY;
+    startAnimation();
 
     if (!visible) {
       visible = true;
@@ -131,7 +146,7 @@
   /* Init */
   document.body.classList.add('cursor-hidden');
   setTheme(detectTheme());
-  requestAnimationFrame(animate);
+  startAnimation();
 
   /* Theme switcher hook (called from JS/theme-switcher.js) */
   window.setCursorTheme = setTheme;
