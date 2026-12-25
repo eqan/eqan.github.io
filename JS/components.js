@@ -203,11 +203,22 @@ const Components = {
       </div>`;
   },
 
-  projectCard: ({ id, img, title, subtitle, tags, priority, size, featured, category, year, dates, status, metrics, renderIndex }) => {
+  /* Card-sized copies live in Assets/cards/<name>-<width>.webp, one per entry in
+     imgWidths. Projects without imgWidths fall back to the full-size image. */
+  cardImageAttrs: (img, imgWidths, size) => {
+    if (!Array.isArray(imgWidths) || !imgWidths.length) return `src="${img}"`;
+    const name = img.split('/').pop().replace(/\.[^.]+$/, '');
+    const url = (width) => `./Assets/cards/${name}-${width}.webp`;
+    const srcset = imgWidths.map(width => `${url(width)} ${width}w`).join(', ');
+    const isWide = size === 'full' || size === 'medium';
+    const sizes = isWide
+      ? '(min-width: 1740px) 620px, (min-width: 1200px) 36vw, (min-width: 992px) 50vw, 100vw'
+      : '(min-width: 1740px) 420px, (min-width: 1200px) 25vw, (min-width: 992px) 35vw, (min-width: 576px) 60vw, 100vw';
+    return `sizes="${sizes}" srcset="${srcset}" src="${url(imgWidths[imgWidths.length - 1])}"`;
+  },
+
+  projectCard: ({ id, img, imgWidths, title, subtitle, tags, priority, size, featured, category, year, dates, status, metrics }) => {
     const skillPillsHtml = Components.formatSkillPills(tags, featured ? 6 : 4);
-    const isPriorityImage = featured && renderIndex < 4;
-    const imageLoading = isPriorityImage ? 'eager' : 'lazy';
-    const imageFetchPriority = isPriorityImage ? 'high' : 'auto';
     const dateHtml = Components.dateMetaHtml(dates, year);
 
     const metricsHtml = Array.isArray(metrics) && metrics.length
@@ -250,7 +261,7 @@ const Components = {
                data-featured="${featured ? 'true' : 'false'}">
         <a class="${cardClass}" href="#${id}" data-bs-toggle="modal">
           <figure class="project-card-img">
-            <img src="${img}" alt="${title}" loading="${imageLoading}" fetchpriority="${imageFetchPriority}" decoding="async" />
+            <img alt="${title}" loading="lazy" decoding="async" ${Components.cardImageAttrs(img, imgWidths, size)} />
             ${badgesHtml}
             <span class="card-arrow" aria-hidden="true"></span>
           </figure>
@@ -302,14 +313,10 @@ const Components = {
       ...featured.map(project => ({ ...project, featured: true })),
       ...regular.map(project => ({ ...project, featured: false }))
     ];
-    const renderedProjects = all.map((project, renderIndex) => ({
-      ...project,
-      renderIndex
-    }));
     return `
       ${Components.projectsControls(all)}
       <div class="projects-bento animation-translate animation-item-3">
-        ${renderedProjects.map(Components.projectCard).join('')}
+        ${all.map(Components.projectCard).join('')}
       </div>
       <div class="projects-empty" hidden>
         <p>No projects match this filter yet.</p>

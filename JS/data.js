@@ -60,6 +60,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-sentinel-r',
       img: './Assets/Sentinel-R-Field-Guide.png',
+      imgWidths: [480, 800, 1200],
       title: 'Sentinel-R',
       subtitle: 'A simulation-first autonomous inspection robot project, paired with an interactive field guide that connects robotics theory to its ROS 2 build.',
       tags: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'Robotics', 'URDF/Xacro', 'ros2_control', 'Nav2', 'SLAM Toolbox'],
@@ -74,6 +75,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-dispatch',
       img: './Assets/fleetdispatcher.webp',
+      imgWidths: [480, 800, 1200],
       title: 'Dispatch Mission Control',
       subtitle: 'Senior-grade logistics dispatch platform with Redis-first state, event-driven optimization, Kubernetes deployment, and real-time SSE updates.',
       tags: ['Bun', 'TypeScript', 'React', 'Express', 'Redis', 'MongoDB', 'Zod', 'Kubernetes', 'Helm', 'Grafana', 'Prometheus', 'Loki', 'SSE'],
@@ -88,6 +90,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-chatqlm',
       img: './Assets/Chatqlm-Hero.webp',
+      imgWidths: [480, 800, 1200],
       title: 'ChatQLM',
       subtitle: 'CES 2026 World Premiere consumer quantum/supercomputing app that turns natural-language optimization problems into executable quantum workflows.',
       tags: ['React Native', 'Python', 'Quantum Computing', 'NLP', 'Gurobi', 'Amazon Braket', 'IonQ', 'QuEra', 'D-Wave', 'REST APIs'],
@@ -102,6 +105,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-10',
       img: './Assets/GPU-Lab-Home-Page.webp',
+      imgWidths: [480, 800, 1200],
       title: 'GPU Lab',
       subtitle: 'Custom GPU cluster platform for deploying LLM and diffusion workloads on in-house infrastructure while cutting third-party cloud costs.',
       tags: ['NEXT.js', 'React', 'Redux', 'Python', 'FAST API', 'Postgres', 'Docker', 'WebSockets', 'Stripe', 'Cloudflare', 'AWS', 'Linux/Shell'],
@@ -116,6 +120,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-11',
       img: './Assets/Qanooni-Home-Page.webp',
+      imgWidths: [480, 800, 1040],
       title: 'Qanooni Legal Law Suite',
       subtitle: 'Full-stack AI legal drafting suite for Draft, Review, and Global Changes workflows powered by RAG and Microsoft Word automation.',
       tags: ['NEXT.js', 'React', 'FAST API', 'PostgreSQL', 'Python', 'LangChain', 'LangSmith', 'Pinecone', 'WebSockets', 'MS Word API', 'RAG', 'LLM Guardrails'],
@@ -130,6 +135,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-0',
       img: './Assets/nuces-blocked-landing.webp',
+      imgWidths: [480, 800, 1200],
       title: 'NUCES BLOCKED',
       subtitle: 'A platform aimed to generate and decentralize verified academic portfolios worldwide.',
       tags: ['NEXT.js', 'React', 'GraphQL', 'Postgres', 'TypeORM', 'NEST.js', 'Solidity', 'Remix', 'Hardhat', 'Postman', 'Apollo', 'Python', 'Selenium', 'IPFS', 'Ethers.js', 'Vercel', 'React PDF'],
@@ -158,6 +164,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-akito',
       img: './Assets/Akito-Talent.webp',
+      imgWidths: [480, 800, 1200],
       title: 'Akito AI',
       subtitle: 'An AI-powered talent pipeline management platform for employers and job seekers with AI assessment generation, candidate management, and Riipen integration.',
       tags: ['NEXT.js', 'React', 'Node.js', 'OpenAI', 'REST APIs', 'Postgres', 'AI/ML', 'OAuth', 'Riipen', 'Web Crawling', 'Prompt Engineering'],
@@ -172,6 +179,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'modal-project-tritile',
       img: './Assets/tritile-linux.webp',
+      imgWidths: [480, 800, 1200],
       title: 'TriTile',
       subtitle: 'Inspired by the Unix philosophy: one keyboard-driven tiling workflow on Linux, Windows and macOS, built from small, focused tools.',
       tags: ['Linux', 'Windows', 'macOS', 'dwm', 'komorebi', 'AeroSpace', 'X11', 'PowerShell', 'Shell', 'AutoHotkey'],
@@ -188,11 +196,11 @@ const PORTFOLIO_DATA = {
   // Regular projects (smaller cards)
   projects: [
     // { id: 'modal-project-2', img: './Assets/Material-Awesome.webp', title: 'Material Awesome', subtitle: 'Linux Window manager & Desktop Environment Alternative', tags: ['Lua', 'Process Management', 'Desktop Development'], priority: 2, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
-    { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
-    { id: 'modal-project-1', img: './Assets/Netflix.webp', title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, dates: '2020', status: 'Open Source' },
+    { id: 'modal-project-6', img: './Assets/OS-Simulator.webp', imgWidths: [480, 800, 1200], title: 'X-axis OS', subtitle: 'An OS simulator built with C, semaphores, multithreading, and Bankers algorithm', tags: ['C', 'Glade', 'Shell Scripting', 'Algorithms'], priority: 3, category: 'Tools', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-1', img: './Assets/Netflix.webp', imgWidths: [480, 800, 889], title: 'Netflix', subtitle: 'Video Streaming Application that is inspired by netflix', tags: ['XML', 'C#', 'Algorithms', 'Data Structures'], priority: 3, category: 'Desktop Apps', year: 2020, dates: '2020', status: 'Open Source' },
     // { id: 'modal-project-3', img: './Assets/Instagram.webp', title: 'Instagram Re-Imagened', subtitle: 'A social media application made from scratch', tags: ['XML', 'C#', 'T-SQL'], priority: 3, category: 'Desktop Apps', year: 2021, dates: '2021', status: 'Open Source' },
-    { id: 'modal-project-5', img: './Assets/Starvation-Predictor.webp', title: 'Starvation Analysis in Pakistan', subtitle: 'A desktop application that performs analysis and predicts starvation rates in Pakistan', tags: ['PYQT5', 'Distribution Models', 'Prediction Models', 'Regression Models', 'Data Science'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' },
-    { id: 'modal-project-8', img: './Assets/IGI-Predator.webp', title: 'IGI Predator', subtitle: 'A bot that plays IGI game using Human Detection Model.', tags: ['Python', 'Machine Learning', 'OpenCV'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' }
+    { id: 'modal-project-5', img: './Assets/Starvation-Predictor.webp', imgWidths: [480, 800, 939], title: 'Starvation Analysis in Pakistan', subtitle: 'A desktop application that performs analysis and predicts starvation rates in Pakistan', tags: ['PYQT5', 'Distribution Models', 'Prediction Models', 'Regression Models', 'Data Science'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' },
+    { id: 'modal-project-8', img: './Assets/IGI-Predator.webp', imgWidths: [480, 800, 1200], title: 'IGI Predator', subtitle: 'A bot that plays IGI game using Human Detection Model.', tags: ['Python', 'Machine Learning', 'OpenCV'], priority: 3, category: 'AI', year: 2021, dates: '2021', status: 'Open Source' }
   ],
 
   // Project modal details

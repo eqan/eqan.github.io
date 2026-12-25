@@ -361,6 +361,12 @@ ready(function() {
   if (!dialog || !close || !trigger) return;
 
   trigger.addEventListener('click', function() {
+    /* Full-size photo is only downloaded when someone opens it */
+    var photo = dialog.querySelector('img[data-src]');
+    if (photo) {
+      photo.src = photo.getAttribute('data-src');
+      photo.removeAttribute('data-src');
+    }
     dialog.classList.add('active');
   });
 

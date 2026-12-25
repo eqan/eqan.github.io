@@ -15,6 +15,7 @@
     './CSS/styles.css',
     './Font-Awesome/subset/font-awesome-subset.css',
     './Font-Awesome/fonts/fontawesome-subset.woff2?v=20',
+    './Fonts/montserrat-latin.woff2',
     './JS/lib/bootstrap.bundle.min.js',
     './JS/init.js',
     './JS/lazy-loader.js',
@@ -29,7 +30,7 @@
     './Assets/avatar-240.webp',
     './Assets/avatar-320.webp',
     './Assets/avatar-hero.webp',
-    './Assets/avatar.webp',
+    './Assets/avatar-640.webp',
     './Assets/avatar-favicon.webp'
   ];
 
