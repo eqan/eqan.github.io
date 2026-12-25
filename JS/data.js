@@ -118,6 +118,19 @@ const PORTFOLIO_DATA = {
       metrics: ['400K+ MAU', '60% cost cut', '$1M+ revenue']
     },
     {
+      id: 'modal-project-gpu-host-automation',
+      img: './Assets/gpu-host-automation.svg',
+      title: 'GPU Host Automation',
+      subtitle: 'Linux tooling for NVIDIA host setup, updates, GPU availability monitoring, and host-native idle compute workloads.',
+      tags: ['Python', 'Bash', 'Linux', 'systemd', 'NVIDIA-SMI', 'Docker', 'GPU Operations'],
+      priority: 2,
+      size: 'full',
+      category: 'Cloud',
+      year: 2026,
+      dates: 'Sep 2026 – Present',
+      metrics: ['Systemd Services', 'GPU Watcher', 'Terminal Control Panel']
+    },
+    {
       id: 'modal-project-11',
       img: './Assets/Qanooni-Home-Page.webp',
       imgWidths: [480, 800, 1040],
@@ -491,6 +504,31 @@ const PORTFOLIO_DATA = {
         { src: './Assets/GPU-Lab-Home-Page.webp', alt: 'GPU Lab Home Page', basis: '50%' },
         { src: './Assets/gpu-lab-server-list.webp', alt: 'Gpu Lab Server List', basis: '50%' },
         { src: './Assets/gpu-lab-server.webp', alt: 'Gpu Lab Server', basis: '50%' }
+      ]
+    },
+    'modal-project-gpu-host-automation': {
+      title: 'GPU Host Automation',
+      subtitle: 'Linux tooling for repeatable NVIDIA GPU host operations, update management, and idle compute automation.',
+      tags: ['Python', 'Bash', 'Linux', 'systemd', 'NVIDIA-SMI', 'Docker', 'SRBMiner'],
+      content: `
+        <blockquote>
+          <h3>Project Overview</h3>
+          <ul>
+            <li>Provides repeatable setup and update automation for Linux hosts equipped with NVIDIA GPUs</li>
+            <li>Uses a host-side watcher and <strong>systemd</strong> services to manage idle compute workloads</li>
+            <li>Includes a terminal control panel for GPU state, watcher status, configuration, and logs</li>
+          </ul>
+        </blockquote>
+        <h3>Operations & Reliability</h3>
+        <ul>
+          <li><strong>Version-aware updates</strong> — checks project components and applies updates through managed systemd units</li>
+          <li><strong>GPU-aware controls</strong> — probes supported NVIDIA tuning features and validates requested settings before applying them</li>
+          <li><strong>Operator runbooks</strong> — documents installation, recovery, SSH access, log rotation, and host maintenance</li>
+          <li><strong>Flexible experiments</strong> — keeps Docker-based mining experiments alongside the preferred host-native path</li>
+        </ul>
+      `,
+      images: [
+        { src: './Assets/gpu-host-automation.svg', alt: 'GPU host automation architecture showing setup, systemd services, GPU monitoring, and terminal operations' }
       ]
     },
     'modal-project-0': {

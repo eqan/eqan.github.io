@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">GPU Host Automation</title>
+  <desc id="description">A visual overview of Linux tooling for setup, system services, GPU monitoring, and terminal operations.</desc>
+  <defs>
+    <linearGradient id="bg" x1="116" y1="66" x2="1474" y2="869" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#171226"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="259" y1="300" x2="1357" y2="696" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65E7C2"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#202B3A"/>
+      <stop offset="1" stop-color="#1B2030"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#CBD5E1" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" rx="40" fill="url(#bg)"/>
+  <rect width="1600" height="900" rx="40" fill="url(#grid)"/>
+  <circle cx="1345" cy="144" r="250" fill="#8B5CF6" fill-opacity=".08"/>
+  <circle cx="300" cy="810" r="270" fill="#2DD4BF" fill-opacity=".055"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif">
+    <rect x="112" y="93" width="196" height="42" rx="21" fill="#65E7C2" fill-opacity=".12" stroke="#65E7C2" stroke-opacity=".38"/>
+    <circle cx="136" cy="114" r="5" fill="#65E7C2"/>
+    <text x="154" y="121" fill="#A7F3D0" font-size="16" font-weight="700" letter-spacing="2">LINUX TOOLING</text>
+
+    <text x="110" y="222" fill="#F8FAFC" font-size="61" font-weight="750" letter-spacing="-2">GPU HOST AUTOMATION</text>
+    <text x="114" y="272" fill="#AAB7C8" font-size="25" font-weight="450">Reliable operations for NVIDIA compute hosts</text>
+
+    <g transform="translate(111 352)">
+      <rect width="390" height="278" rx="24" fill="url(#panel)" stroke="#475569" stroke-opacity=".65"/>
+      <rect x="28" y="28" width="58" height="58" rx="16" fill="#65E7C2" fill-opacity=".13"/>
+      <path d="M43 65V50l14-8 14 8v15M48 65V54h18v11M53 65v-6h8v6" stroke="#65E7C2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="132" fill="#F8FAFC" font-size="25" font-weight="700">Host bootstrap</text>
+      <text x="28" y="172" fill="#AAB7C8" font-size="18">Repeatable setup and</text>
+      <text x="28" y="199" fill="#AAB7C8" font-size="18">version-aware updates</text>
+      <rect x="28" y="229" width="105" height="26" rx="13" fill="#334155"/>
+      <text x="45" y="247" fill="#CBD5E1" font-size="12" font-weight="700" letter-spacing="1">SHELL · SYSTEMD</text>
+    </g>
+
+    <g transform="translate(605 352)">
+      <rect width="390" height="278" rx="24" fill="url(#panel)" stroke="#475569" stroke-opacity=".65"/>
+      <rect x="28" y="28" width="58" height="58" rx="16" fill="#A78BFA" fill-opacity=".15"/>
+      <path d="M57 40v13m0 0-10 6m10-6 10 6M47 59v12m20-12v12" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="57" cy="38" r="5" fill="#C4B5FD"/>
+      <circle cx="47" cy="73" r="5" fill="#C4B5FD"/>
+      <circle cx="67" cy="73" r="5" fill="#C4B5FD"/>
+      <text x="28" y="132" fill="#F8FAFC" font-size="25" font-weight="700">GPU watcher</text>
+      <text x="28" y="172" fill="#AAB7C8" font-size="18">Tracks host availability</text>
+      <text x="28" y="199" fill="#AAB7C8" font-size="18">and manages idle workloads</text>
+      <rect x="28" y="229" width="142" height="26" rx="13" fill="#334155"/>
+      <text x="44" y="247" fill="#CBD5E1" font-size="12" font-weight="700" letter-spacing="1">PYTHON · NVIDIA-SMI</text>
+    </g>
+
+    <g transform="translate(1099 352)">
+      <rect width="390" height="278" rx="24" fill="url(#panel)" stroke="#475569" stroke-opacity=".65"/>
+      <rect x="28" y="28" width="58" height="58" rx="16" fill="#FBBF24" fill-opacity=".13"/>
+      <rect x="41" y="43" width="32" height="27" rx="4" stroke="#FCD34D" stroke-width="3"/>
+      <path d="M47 52h7l-5 7h8m6 0h4" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="132" fill="#F8FAFC" font-size="25" font-weight="700">Terminal operations</text>
+      <text x="28" y="172" fill="#AAB7C8" font-size="18">Inspect GPU state, watcher</text>
+      <text x="28" y="199" fill="#AAB7C8" font-size="18">health, configuration, and logs</text>
+      <rect x="28" y="229" width="113" height="26" rx="13" fill="#334155"/>
+      <text x="45" y="247" fill="#CBD5E1" font-size="12" font-weight="700" letter-spacing="1">OPERATOR PANEL</text>
+    </g>
+
+    <path d="M516 491h70m0 0-13-13m13 13-13 13M1010 491h70m0 0-13-13m13 13-13 13" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="550" cy="491" r="13" fill="#65E7C2" fill-opacity=".1" filter="url(#glow)"/>
+    <circle cx="1044" cy="491" r="13" fill="#A78BFA" fill-opacity=".1" filter="url(#glow)"/>
+
+    <rect x="111" y="697" width="1378" height="1" fill="#64748B" fill-opacity=".4"/>
+    <text x="115" y="753" fill="#718096" font-size="14" font-weight="700" letter-spacing="2">BUILT AROUND</text>
+    <text x="115" y="802" fill="#E2E8F0" font-size="22" font-weight="600">Linux</text>
+    <circle cx="207" cy="795" r="4" fill="#65E7C2"/>
+    <text x="229" y="802" fill="#E2E8F0" font-size="22" font-weight="600">Python</text>
+    <circle cx="335" cy="795" r="4" fill="#65E7C2"/>
+    <text x="357" y="802" fill="#E2E8F0" font-size="22" font-weight="600">systemd</text>
+    <circle cx="469" cy="795" r="4" fill="#65E7C2"/>
+    <text x="491" y="802" fill="#E2E8F0" font-size="22" font-weight="600">NVIDIA tooling</text>
+    <circle cx="661" cy="795" r="4" fill="#65E7C2"/>
+    <text x="683" y="802" fill="#E2E8F0" font-size="22" font-weight="600">Docker experiments</text>
+    <text x="1484" y="802" fill="#65E7C2" font-size="19" font-weight="700" text-anchor="end">HOST-NATIVE OPERATIONS</text>
+  </g>
+</svg>
