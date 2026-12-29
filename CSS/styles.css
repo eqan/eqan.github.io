@@ -1030,71 +1030,20 @@ html { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scro
   .contact-cta { padding: 0.85rem 1.5rem; font-size: 0.95rem; }
 }
 
-/* Expertise Grid */
-.expertise-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
-@media (max-width: 1100px) { .expertise-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px) { .expertise-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 400px) { .expertise-grid { grid-template-columns: 1fr; } }
-
-/* Expertise Cards - Modern Design */
-.expertise-item .domain-card {
-  background: var(--content-bg);
-  text-align: center;
-  padding: 2.5rem 1.5rem;
-  border: 2px solid var(--contact-border);
-  border-radius: 20px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+/* Expertise: one row per area, so rows line up at every width. */
+.expertise-grid { list-style: none; padding: 0; background: var(--content-bg); border: 2px solid var(--contact-border); border-radius: 20px; }
+.expertise-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon name years" "icon skills skills"; align-items: center; column-gap: 1.25rem; row-gap: 0.6rem; padding: 1.25rem 1.5rem; }
+.expertise-item + .expertise-item { border-top: 1px solid var(--nav-border-color); }
+.expertise-item > i { grid-area: icon; align-self: start; width: 48px; height: 48px; line-height: 48px; text-align: center; font-size: 1.3rem; background: var(--contact-border); color: var(--contrast-color); border-radius: 50%; }
+.expertise-item h4 { grid-area: name; margin: 0; font-size: 1.15rem; font-weight: 800; }
+.expertise-item small { grid-area: years; padding: 0.3rem 0.75rem; border: 2px solid var(--contact-border); border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.expertise-skills { grid-area: skills; display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.expertise-skills li { padding: 0.2rem 0.65rem; border: 1px solid var(--nav-border-color); border-radius: 20px; font-size: 0.8rem; }
+@media (max-width: 575px) {
+  .expertise-item { grid-template-areas: "icon name years" "skills skills skills"; column-gap: 0.75rem; padding: 1rem; }
+  .expertise-item > i { align-self: center; width: 38px; height: 38px; line-height: 38px; font-size: 1rem; }
+  .expertise-item h4 { font-size: 1rem; }
 }
-.expertise-item .domain-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--contact-border);
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-.expertise-item .domain-card:hover::before { transform: scaleX(1); }
-.expertise-item .domain-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
-
-.expertise-item .domain-card i {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  display: block;
-  width: 70px;
-  height: 70px;
-  line-height: 70px;
-  margin: 0 auto 1.25rem;
-  background: var(--contact-border);
-  color: var(--contrast-color);
-  border-radius: 50%;
-  transition: transform 0.3s ease;
-}
-.expertise-item .domain-card:hover i { transform: scale(1.1); }
-
-.expertise-item .domain-card h4 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.5px;
-}
-.expertise-item .domain-card small {
-  display: inline-block;
-  padding: 0.35rem 0.85rem;
-  background: transparent;
-  border: 2px solid var(--contact-border);
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  opacity: 0.85;
-}
-
-/* Hide arrow indicators on expertise cards */
-.expertise-item .domain-card::after { display: none; }
 
 /* ============ SERVICES GRID ============ */
 .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }

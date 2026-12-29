@@ -103,19 +103,18 @@ const Components = {
 
   // ============ EXPERTISE CARD COMPONENT ============
   
-  expertiseCard: ({ icon, label, duration, arrowLeft }) => `
-    <div class="expertise-item">
-      <div class="domain-card ${arrowLeft ? 'arrow-left' : ''}">
-        <i class="fa ${icon}"></i>
-        <h4 class="mb-1">${label}</h4>
-        <small>${duration}</small>
-      </div>
-    </div>`,
+  expertiseCard: ({ icon, label, duration, skills = [] }) => `
+    <li class="expertise-item domain-card">
+      <i class="fa ${icon}" aria-hidden="true"></i>
+      <h4>${label}</h4>
+      <small>${duration}</small>
+      <ul class="expertise-skills">${skills.map((skill) => `<li>${skill}</li>`).join('')}</ul>
+    </li>`,
 
   expertiseSection: (items) => `
-    <div class="expertise-grid animation-translate animation-item-2 mb-5">
+    <ul class="expertise-grid animation-translate animation-item-2">
       ${items.map(Components.expertiseCard).join('')}
-    </div>`,
+    </ul>`,
 
   // ============ PROJECT CARD COMPONENT ============
   

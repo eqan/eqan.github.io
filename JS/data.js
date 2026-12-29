@@ -55,11 +55,11 @@ const PORTFOLIO_DATA = {
 
   // Expertise areas
   expertise: [
-    { icon: 'fa-code', label: 'Full Stack', duration: '5+ Years' },
-    { icon: 'fa-magic', label: 'GenAI / LLMs', duration: '2+ Years' },
-    { icon: 'fa-cloud', label: 'Cloud & DevOps', duration: '2+ Years' },
-    { icon: 'fa-bolt', label: 'Quantum', duration: '1+ Year' },
-    { icon: 'fa-chain', label: 'Web3', duration: '2+ Years', arrowLeft: true }
+    { icon: 'fa-code', label: 'Full Stack', skills: ['React', 'Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'], duration: '5+ Years' },
+    { icon: 'fa-magic', label: 'GenAI / LLMs', skills: ['LLMs', 'RAG', 'LangChain', 'Python'], duration: '2+ Years' },
+    { icon: 'fa-cloud', label: 'Cloud & DevOps', skills: ['AWS', 'Kubernetes', 'Docker', 'Helm', 'Grafana'], duration: '2+ Years' },
+    { icon: 'fa-bolt', label: 'Quantum', skills: ['Amazon Braket', 'IonQ', 'QuEra', 'D-Wave', 'Gurobi'], duration: '1+ Year' },
+    { icon: 'fa-chain', label: 'Web3', skills: ['Solidity', 'Ethereum', 'Hardhat', 'Ethers', 'NFTs'], duration: '2+ Years' }
   ],
 
   // Featured projects (large cards)
