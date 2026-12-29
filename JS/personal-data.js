@@ -1,4 +1,8 @@
 /* Content for the Personal page. Edit these lists to add more. */
+// Exercises done on more than one day, so a new weight is changed in one place.
+var PEC_FLY = { name: 'Pec Fly', weight: '108 kg', rest: '2–3 min', sets: '3×12' };
+var CHEST_PRESS = { name: 'Machine Assisted Chest Press', weight: '100 kg', rest: '3 min', sets: '3×12' };
+
 const PERSONAL_DATA = {
   focus: {
     title: 'Robotics Engineering',
@@ -40,8 +44,8 @@ const PERSONAL_DATA = {
   // Training week, Monday first. A day without a focus is a rest day.
   gym: [
     { day: 'Mon', focus: 'Chest + Back', exercises: [
-      { name: 'Pec Fly', weight: '108 kg', rest: '2–3 min', sets: '3×12' },
-      { name: 'Machine Assisted Chest Press', weight: '100 kg', rest: '3 min', sets: '3×12' },
+      PEC_FLY,
+      CHEST_PRESS,
       { name: 'Seated Row', weight: '77 kg', rest: '3 min', sets: '3×10' },
       { name: 'Lat Pulldown', weight: '77 kg', rest: '3 min', sets: '3×10' }
     ] },
@@ -60,8 +64,8 @@ const PERSONAL_DATA = {
     ] },
     { day: 'Thu', exercises: [] },
     { day: 'Fri', focus: 'Chest + Neck', exercises: [
-      { name: 'Pec Fly', weight: null, rest: null, sets: '3×12' },
-      { name: 'Machine Assisted Chest Press', weight: null, rest: null, sets: '3×12' },
+      PEC_FLY,
+      CHEST_PRESS,
       { name: 'Neck Harness (weighted)', weight: '28 × 2 kg', rest: '1–2 min', sets: '3×10' }
     ] },
     { day: 'Sat', focus: 'Triceps + Biceps', exercises: [
