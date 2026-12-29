@@ -26,6 +26,8 @@
 body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 @media (max-width: 767px) {
   .mode-switch { top: auto; bottom: 1rem; left: auto; right: 0.75rem; background: var(--contrast-color); }
+  /* Thumb-sized targets. */
+  .mode-switch a { padding: 0.95rem 1.2rem; }
   .content { padding-bottom: 4.5rem; }
 }
 
@@ -194,3 +196,6 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 }
 .gym-session td:nth-child(2) { white-space: nowrap; }
 .gym-label { margin: 1.5rem 0 0.75rem; }
+
+.mode-switch a { touch-action: manipulation; }
+.mode-switch a:active { opacity: 0.55; }

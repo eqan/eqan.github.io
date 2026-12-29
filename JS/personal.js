@@ -19,9 +19,15 @@
   var esc = function (value) { return Components.escapeAttr(value); };
   var num = function (n) { return Math.round(n).toLocaleString('en-US'); };
   var byId = function (id) { return document.getElementById(id); };
+  // Building a formatter is slow and the heatmaps need over a thousand dates, so reuse them.
+  var dateFormats = {};
   var formatDate = function (iso, options) {
-    return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB',
-      Object.assign({ timeZone: 'UTC' }, options || { day: 'numeric', month: 'short', year: 'numeric' }));
+    var key = JSON.stringify(options || null);
+    if (!dateFormats[key]) {
+      dateFormats[key] = new Intl.DateTimeFormat('en-GB',
+        Object.assign({ timeZone: 'UTC' }, options || { day: 'numeric', month: 'short', year: 'numeric' }));
+    }
+    return dateFormats[key].format(new Date(iso + 'T00:00:00Z'));
   };
 
   function renderHeroStats() {
