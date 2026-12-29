@@ -55,6 +55,7 @@ const PERSONAL_DATA = {
   languages: [
     { name: 'English', hello: 'Hello', lang: 'en', status: 'Speak' },
     { name: 'Urdu', hello: 'سلام', lang: 'ur', status: 'Speak' },
+    { name: 'Punjabi', hello: 'کی حال اے', lang: 'pa-Arab', status: 'Speak' },
     { name: 'French', hello: 'Bonjour', lang: 'fr', status: 'Learning' }
   ],
 

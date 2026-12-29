@@ -75,6 +75,16 @@ export default {
     // In UTC, a day's start can fall on the previous date.
     if (payload.timezone === 'UTC') return reply(400, 'Set the time format in HC Webhook to Local time');
 
+    // Shown only in `wrangler tail`: the shape of each delivery, to diagnose app settings.
+    for (const [array, [field]] of Object.entries(METRICS)) {
+      const records = Array.isArray(payload[array]) ? payload[array] : [];
+      const values = records.map((r) => Number(r[field]) || 0);
+      const dates = records.map((r) => String(r.start_time).slice(0, 10)).sort();
+      const sum = Math.round(values.reduce((a, b) => a + b, 0));
+      console.log(`${array}: ${records.length} records ${dates[0] ?? '-'}..${dates.at(-1) ?? '-'} sum ${sum} max ${Math.round(Math.max(0, ...values))}`);
+    }
+    console.log(`total_calories records: ${payload.total_calories?.length ?? 0}`);
+
     const incoming = dailyTotals(payload);
     if (!Object.keys(incoming).length) return reply(200, 'Nothing to record');
 

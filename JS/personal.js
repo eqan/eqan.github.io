@@ -105,6 +105,15 @@
     return out;
   }
 
+  // Used only where the app's distance is missing, or too small to be real for the steps.
+  var STRIDE_M = 0.807; // calibrated against Samsung Health: 9.79 km for about 12,137 steps
+  var MIN_STRIDE_M = 0.3;
+
+  function fillDistance(day) {
+    if (!has(day, 'steps') || day.distance >= day.steps * MIN_STRIDE_M) return day;
+    return Object.assign({}, day, { distance: Math.round(day.steps * STRIDE_M), estimated: true });
+  }
+
   function has(day, key) { return typeof day[key] === 'number'; }
 
   function average(days, key) {
@@ -135,7 +144,8 @@
         }).join('') + '</div>' +
         (goal ? '<div class="step-goal" style="bottom:' + (goal / max) * 100 + '%" aria-hidden="true"><em>Goal</em></div>' : '') +
         '<div class="step-bars">' + windowDays.map(function (d, i) {
-          var label = formatDate(d.date) + ': ' + (has(d, metric.key) ? metric.format(d[metric.key]) + metric.unit : 'no record');
+          var label = formatDate(d.date) + ': ' + (has(d, metric.key) ? metric.format(d[metric.key]) + metric.unit : 'no record') +
+            (metric.key === 'distance' && d.estimated ? ' (estimated)' : '');
           return '<button type="button" class="step-bar" aria-label="' + label + '" data-label="' + label + '">' +
             '<span style="height:' + (values[i] / max) * 100 + '%"></span></button>';
         }).join('') + '</div>' +
@@ -145,7 +155,7 @@
 
   function renderSteps(data) {
     var root = byId('steps-container');
-    var days = (data.days || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var days = (data.days || []).map(fillDistance).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 
     if (!days.length) {
       var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -167,7 +177,7 @@
       (data.sample ? '<p class="sample-flag">Sample data for layout preview. These are not real numbers.</p>' : '') +
       '<div class="step-tiles">' + METRICS.map(function (m) {
         return '<div class="step-tile"><span class="step-tile-value">' + show(m, latest[m.key]) + '</span>' +
-          '<span class="step-tile-label">' + m.label + ', ' + formatDate(latest.date, shortDate) + '</span></div>';
+          '<span class="step-tile-label">' + m.label + (m.key === 'distance' && latest.estimated ? ' (estimated)' : '') + ', ' + formatDate(latest.date, shortDate) + '</span></div>';
       }).join('') + '</div>' +
       '<figure class="personal-card step-chart">' +
         '<figcaption><span>Last ' + CHART_DAYS + ' days</span><span class="metric-switch">' + available.map(function (m, i) {
@@ -178,10 +188,11 @@
         '<details><summary>View as table</summary><table><thead><tr><th>Date</th>' +
           METRICS.map(function (m) { return '<th>' + m.label + '</th>'; }).join('') + '</tr></thead><tbody>' +
           windowDays.filter(function (d) { return has(d, 'steps'); }).reverse().map(function (d) {
-            return '<tr><td>' + formatDate(d.date) + '</td>' + METRICS.map(function (m) { return '<td>' + show(m, d[m.key]) + '</td>'; }).join('') + '</tr>';
+            return '<tr><td>' + formatDate(d.date) + '</td>' + METRICS.map(function (m) { return '<td>' + (m.key === 'distance' && d.estimated ? '~' : '') + show(m, d[m.key]) + '</td>'; }).join('') + '</tr>';
           }).join('') +
         '</tbody></table></details>' +
       '</figure>' +
+      (days.some(function (d) { return d.estimated; }) ? '<p class="personal-meta">Estimated distance is worked out from steps, at ' + STRIDE_M + ' m a step.</p>' : '') +
       (data.updated ? '<p class="personal-meta">Synced from Samsung Health on ' + formatDate(data.updated) + '</p>' : '');
 
     var chart = root.querySelector('.metric-chart');
