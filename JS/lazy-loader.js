@@ -77,6 +77,7 @@
   });
 
   function loadProjects() {
+    if (!document.getElementById('projects-container')) return;
     loadScript('./JS/projects.js');
   }
 

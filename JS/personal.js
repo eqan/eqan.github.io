@@ -114,6 +114,28 @@
     return Object.assign({}, day, { distance: Math.round(day.steps * STRIDE_M), estimated: true });
   }
 
+  // Samsung Health does not have the gym sessions, so their calories are estimated:
+  // each set takes about 45 s plus its rest, at about 6.5 kcal a minute (5 METs, average adult).
+  var SET_MINUTES = 0.75;
+  var DEFAULT_REST_MINUTES = 2;
+  var GYM_KCAL_PER_MINUTE = 6.5;
+
+  function sessionCalories(session) {
+    var minutes = session.exercises.reduce(function (total, e) {
+      var range = (e.rest || '').match(/\d+/g);
+      var rest = range ? range.reduce(function (sum, n) { return sum + Number(n); }, 0) / range.length : DEFAULT_REST_MINUTES;
+      return total + parseInt(e.sets, 10) * (SET_MINUTES + rest);
+    }, 0);
+    return Math.round(minutes * GYM_KCAL_PER_MINUTE / 10) * 10;
+  }
+
+  // Assumes every scheduled session happened.
+  function addGymCalories(day) {
+    var session = PERSONAL_DATA.gym[(new Date(day.date + 'T00:00:00Z').getUTCDay() + 6) % 7];
+    var gym = sessionCalories(session);
+    return gym ? Object.assign({}, day, { calories: (day.calories || 0) + gym, gym: gym, focus: session.focus }) : day;
+  }
+
   function has(day, key) { return typeof day[key] === 'number'; }
 
   function average(days, key) {
@@ -145,7 +167,8 @@
         (goal ? '<div class="step-goal" style="bottom:' + (goal / max) * 100 + '%" aria-hidden="true"><em>Goal</em></div>' : '') +
         '<div class="step-bars">' + windowDays.map(function (d, i) {
           var label = formatDate(d.date) + ': ' + (has(d, metric.key) ? metric.format(d[metric.key]) + metric.unit : 'no record') +
-            (metric.key === 'distance' && d.estimated ? ' (estimated)' : '');
+            (metric.key === 'distance' && d.estimated ? ' (estimated)' : '') +
+            (metric.key === 'calories' && d.gym ? ' (includes about ' + num(d.gym) + ' kcal gym estimate)' : '');
           return '<button type="button" class="step-bar" aria-label="' + label + '" data-label="' + label + '">' +
             '<span style="height:' + (values[i] / max) * 100 + '%"></span></button>';
         }).join('') + '</div>' +
@@ -155,7 +178,7 @@
 
   function renderSteps(data) {
     var root = byId('steps-container');
-    var days = (data.days || []).map(fillDistance).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var days = (data.days || []).map(fillDistance).map(data.sample ? function (d) { return d; } : addGymCalories).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 
     if (!days.length) {
       var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -177,8 +200,10 @@
       (data.sample ? '<p class="sample-flag">Sample data for layout preview. These are not real numbers.</p>' : '') +
       '<div class="step-tiles">' + METRICS.map(function (m) {
         return '<div class="step-tile"><span class="step-tile-value">' + show(m, latest[m.key]) + '</span>' +
-          '<span class="step-tile-label">' + m.label + (m.key === 'distance' && latest.estimated ? ' (estimated)' : '') + ', ' + formatDate(latest.date, shortDate) + '</span></div>';
+          '<span class="step-tile-label">' + m.label + (m.key === 'distance' && latest.estimated ? ' (estimated)' : '') +
+          (m.key === 'calories' && latest.gym ? ' (with gym estimate)' : '') + ', ' + formatDate(latest.date, shortDate) + '</span></div>';
       }).join('') + '</div>' +
+      (latest.gym ? '<p class="personal-meta">Gym, ' + esc(latest.focus) + ': about ' + num(latest.gym) + ' kcal (estimate), added to ' + num(latest.calories - latest.gym) + ' kcal from Samsung Health.</p>' : '') +
       '<figure class="personal-card step-chart">' +
         '<figcaption><span>Last ' + CHART_DAYS + ' days</span><span class="metric-switch">' + available.map(function (m, i) {
           return '<button type="button" data-metric="' + m.key + '" aria-pressed="' + (i === 0) + '">' + m.label + '</button>';
@@ -188,11 +213,12 @@
         '<details><summary>View as table</summary><table><thead><tr><th>Date</th>' +
           METRICS.map(function (m) { return '<th>' + m.label + '</th>'; }).join('') + '</tr></thead><tbody>' +
           windowDays.filter(function (d) { return has(d, 'steps'); }).reverse().map(function (d) {
-            return '<tr><td>' + formatDate(d.date) + '</td>' + METRICS.map(function (m) { return '<td>' + (m.key === 'distance' && d.estimated ? '~' : '') + show(m, d[m.key]) + '</td>'; }).join('') + '</tr>';
+            return '<tr><td>' + formatDate(d.date) + '</td>' + METRICS.map(function (m) { return '<td>' + ((m.key === 'distance' && d.estimated) || (m.key === 'calories' && d.gym) ? '~' : '') + show(m, d[m.key]) + '</td>'; }).join('') + '</tr>';
           }).join('') +
         '</tbody></table></details>' +
       '</figure>' +
       (days.some(function (d) { return d.estimated; }) ? '<p class="personal-meta">Estimated distance is worked out from steps, at ' + STRIDE_M + ' m a step.</p>' : '') +
+      (days.some(function (d) { return d.gym; }) ? '<p class="personal-meta">Calories on gym days include an estimate for the scheduled session.</p>' : '') +
       (data.updated ? '<p class="personal-meta">Synced from Samsung Health on ' + formatDate(data.updated) + '</p>' : '');
 
     var chart = root.querySelector('.metric-chart');
@@ -263,6 +289,37 @@
         '<i class="fa fa-arrow-right" aria-hidden="true"></i></a>';
   }
 
+  // Opens on today's session.
+  function renderGym() {
+    var week = PERSONAL_DATA.gym;
+    var today = (new Date().getDay() + 6) % 7;
+    var root = byId('gym-container');
+
+    function session(d) {
+      if (!d.exercises.length) return '<p class="gym-rest">Rest day.</p>';
+      return '<h3 class="personal-card-title">' + esc(d.focus) + '</h3>' +
+        '<p class="personal-meta">About ' + num(sessionCalories(d)) + ' kcal (estimate)</p>' +
+        '<table><thead><tr><th>Exercise</th><th>Weight</th><th>Sets × reps</th><th>Rest between sets</th></tr></thead><tbody>' +
+        d.exercises.map(function (e) {
+          return '<tr><td>' + esc(e.name) + '</td><td>' + esc(e.weight || '—') + '</td><td>' + esc(e.sets) + '</td><td>' + esc(e.rest || '—') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    root.innerHTML = '<div class="personal-card gym-card">' +
+      '<div class="metric-switch gym-days">' + week.map(function (d, i) {
+        return '<button type="button" data-day="' + i + '" aria-pressed="' + (i === today) + '"' +
+          (d.exercises.length ? '' : ' class="is-rest"') + '>' + d.day + '</button>';
+      }).join('') + '</div>' +
+      '<div class="gym-session" aria-live="polite">' + session(week[today]) + '</div></div>';
+
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-day]');
+      if (!button) return;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-day]'), function (b) { b.setAttribute('aria-pressed', b === button); });
+      root.querySelector('.gym-session').innerHTML = session(week[button.dataset.day]);
+    });
+  }
+
   // Pins the newest upload; data/videos.json is refreshed daily by CI.
   function renderVideos(data) {
     var v = (data.videos || [])[0];
@@ -270,7 +327,9 @@
     byId('videos-container').innerHTML = v ?
       '<div class="video-feature">' +
         '<a class="video-thumb" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(v.title) + '">' +
-          '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">' +
+          '<img srcset="' + [['mqdefault', 320], ['sddefault', 640], ['maxresdefault', 1280]].map(function (size) {
+            return 'https://i.ytimg.com/vi_webp/' + encodeURIComponent(v.id) + '/' + size[0] + '.webp ' + size[1] + 'w';
+          }).join(', ') + '" sizes="(max-width: 991px) 90vw, 520px" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg" alt="" loading="lazy" width="1280" height="720">' +
           '<i class="fa fa-youtube-play" aria-hidden="true"></i></a>' +
         '<div class="video-info"><span class="group-label">Latest upload</span>' +
           '<h3>' + esc(v.title) + '</h3><small>' + formatDate(v.published) + '</small>' +
@@ -278,11 +337,13 @@
       '</div>' :
       '<a class="hero-cta-primary" href="' + channel + '" target="_blank" rel="noopener"><span>Visit the channel</span></a>';
 
-    // Not every upload has the large thumbnail.
+    // Not every upload has the larger sizes: fall back to the one that always exists.
     var img = byId('videos-container').querySelector('img');
     if (img) {
       var fallback = function () {
-        if (img.src.indexOf('maxresdefault') !== -1) img.src = img.src.replace('maxresdefault', 'mqdefault');
+        if (!img.hasAttribute('srcset')) return;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
       };
       img.addEventListener('error', fallback);
       img.addEventListener('load', function () { if (img.naturalWidth <= 120) fallback(); });
@@ -387,6 +448,7 @@
     renderFocus();
     renderBooks();
     renderHobbies();
+    renderGym();
     renderTravel();
     renderLanguages();
     renderBlog();

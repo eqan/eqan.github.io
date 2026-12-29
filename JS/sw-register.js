@@ -316,6 +316,9 @@
   }
 
   function scheduleWarmups() {
+    // Only the Work page shows these images.
+    if (!document.getElementById('projects-container')) return;
+
     window.setTimeout(function () {
       warmAssetUrls(collectProjectCardImageUrls());
     }, PROJECT_CARD_WARM_DELAY_MS);

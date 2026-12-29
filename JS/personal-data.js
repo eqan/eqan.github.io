@@ -37,6 +37,42 @@ const PERSONAL_DATA = {
 
   stepGoal: 10000,
 
+  // Training week, Monday first. A day without a focus is a rest day.
+  gym: [
+    { day: 'Mon', focus: 'Chest + Back', exercises: [
+      { name: 'Pec Fly', weight: '108 kg', rest: '2–3 min', sets: '3×12' },
+      { name: 'Machine Assisted Chest Press', weight: '100 kg', rest: '3 min', sets: '3×12' },
+      { name: 'Seated Row', weight: '77 kg', rest: '3 min', sets: '3×10' },
+      { name: 'Lat Pulldown', weight: '77 kg', rest: '3 min', sets: '3×10' }
+    ] },
+    { day: 'Tue', focus: 'Shoulders + Wrists', exercises: [
+      { name: 'Machine Shoulder Press', weight: '54 kg', rest: '3 min', sets: '3×10' },
+      { name: 'Cable Lateral Raise', weight: '23 kg', rest: '3 min', sets: '3×10' },
+      { name: 'Reverse Pec Deck', weight: '72 kg', rest: '2 min', sets: '3×8' },
+      { name: 'Wrist Curls', weight: '16 kg', rest: '1 min', sets: '3×10' },
+      { name: 'Reverse Wrist Curls', weight: '16 kg', rest: '1 min', sets: '3×10' }
+    ] },
+    { day: 'Wed', focus: 'Legs + Glutes', exercises: [
+      { name: 'Hack Squat', weight: '35 × 2 kg', rest: '3–5 min', sets: '3×12' },
+      { name: 'Smith Machine Squat', weight: '40 × 2 kg', rest: '3–5 min', sets: '3×12' },
+      { name: 'Walking Lunges', weight: '18 × 2 kg', rest: '3 min', sets: '3×12 each leg' },
+      { name: 'Machine Hip Abduction', weight: '77 kg', rest: '1–2 min', sets: '3×10' }
+    ] },
+    { day: 'Thu', exercises: [] },
+    { day: 'Fri', focus: 'Chest + Neck', exercises: [
+      { name: 'Pec Fly', weight: null, rest: null, sets: '3×12' },
+      { name: 'Machine Assisted Chest Press', weight: null, rest: null, sets: '3×12' },
+      { name: 'Neck Harness (weighted)', weight: '28 × 2 kg', rest: '1–2 min', sets: '3×10' }
+    ] },
+    { day: 'Sat', focus: 'Triceps + Biceps', exercises: [
+      { name: 'Triceps Pressdown', weight: '73 kg', rest: '1–2 min', sets: '3×10' },
+      { name: 'Overhead Cable Triceps (length 13)', weight: '59 kg', rest: '1–2 min', sets: '3×10' },
+      { name: 'Face-Away Bayesian Curl', weight: '18 × 2 kg', rest: '1–2 min', sets: '3×10' },
+      { name: 'Dumbbell Preacher Curl', weight: '16 × 2 kg', rest: '1–2 min', sets: '3×10' }
+    ] },
+    { day: 'Sun', exercises: [] }
+  ],
+
   hobbies: [
     { title: 'Passionate about', items: [
       { emoji: '🏏', label: 'Playing cricket' },

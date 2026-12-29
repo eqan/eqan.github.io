@@ -178,3 +178,19 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
   .hobby, .book-cover, .video-thumb i { transition: none; }
   .hobby:hover, .book:hover .book-cover { transform: none; }
 }
+
+/* Gym week */
+.gym-card { padding: 1.25rem; }
+.gym-days { width: fit-content; max-width: 100%; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.gym-days button.is-rest:not([aria-pressed="true"]) { opacity: 0.45; }
+.gym-session table { width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.gym-session th, .gym-session td { padding: 0.5rem 0.5rem 0.5rem 0; border-bottom: 1px solid var(--nav-border-color); text-align: left; vertical-align: top; }
+.gym-session th { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; }
+.gym-rest { margin: 0; opacity: 0.7; }
+@media (max-width: 575px) {
+  .gym-card { padding: 1rem 0.75rem; }
+  .gym-days button { padding: 0.3rem 0.55rem; }
+  .gym-session table { font-size: 0.75rem; }
+}
+.gym-session td:nth-child(2) { white-space: nowrap; }
+.gym-label { margin: 1.5rem 0 0.75rem; }
