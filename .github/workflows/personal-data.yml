@@ -1,0 +1,40 @@
+name: Update personal page data
+
+on:
+  schedule:
+    - cron: "23 5 * * *" # daily, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Each source may be briefly unavailable; the other one should still update.
+      - name: Latest YouTube video
+        continue-on-error: true
+        run: python3 scripts/update_videos.py
+
+      - name: GitHub, LeetCode and NeetCode activity
+        continue-on-error: true
+        run: python3 scripts/update_coding.py
+
+      - name: Commit and deploy if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- data/videos.json data/coding.json && git ls-files --error-unmatch data/coding.json >/dev/null && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/videos.json data/coding.json
+          git commit -m "chore: update personal page data"
+          git push
+          # Pushes made with GITHUB_TOKEN do not start other workflows by themselves.
+          gh workflow run pages.yml --ref main

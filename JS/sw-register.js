@@ -120,7 +120,7 @@
   function uniqueSameOriginUrls(urls) {
     var seen = Object.create(null);
 
-    return (urls || []).map(toAbsoluteUrl).filter(function (url) {
+    return (urls || []).filter(Boolean).map(toAbsoluteUrl).filter(function (url) {
       if (!url || !isSameOrigin(url) || seen[url]) return false;
       seen[url] = true;
       return true;

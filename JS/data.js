@@ -39,11 +39,18 @@ const PORTFOLIO_DATA = {
 
   // Services
   services: [
-    { href: '#programming-profile-modal', modal: true, icon: 'fa-code', label: 'Programming' },
-    { href: 'https://www.behance.net/eqanahmad', target: '_blank', icon: 'fa-crop', label: 'UI / UX' },
-    { href: 'https://medium.com/@eqan', target: '_blank', icon: 'fa-font', label: 'Medium' },
-    { href: '#freelance-profile-modal', modal: true, icon: 'fa-briefcase', label: 'Freelance' },
-    { href: 'https://www.youtube.com/@eqanio', target: '_blank', icon: 'fa-youtube-play', label: 'YouTube', arrowLeft: true }
+    { href: 'https://meet.eqanahmad.com/', target: '_blank', icon: 'fa-rocket', label: 'MVP Development', featured: true,
+      description: 'From idea to a production-ready product, built to launch quickly and scale.',
+      chips: ['Architecture', 'Full-stack build', 'Cloud cost control'], cta: 'Book a strategy call' },
+    { href: '#programming-profile-modal', modal: true, icon: 'fa-code', label: 'Programming',
+      description: 'Code and problem solving, on public profiles you can inspect.',
+      chips: ['GitHub', 'LeetCode', 'NeetCode', 'HackerRank'], cta: 'See coding profiles' },
+    { href: 'https://www.behance.net/eqanahmad', target: '_blank', icon: 'fa-crop', label: 'UI / UX',
+      description: 'Interface and experience design for the products I build.',
+      chips: ['Behance portfolio'], cta: 'View designs' },
+    { href: '#freelance-profile-modal', modal: true, icon: 'fa-briefcase', label: 'Freelance',
+      description: 'Hire me for a project, or start with a consultation.',
+      chips: ['Toptal', 'Upwork', 'Fiverr', 'Consultation'], cta: 'See where to hire me' }
   ],
 
   // Expertise areas

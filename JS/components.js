@@ -80,13 +80,18 @@ const Components = {
 
   // ============ SERVICE/DOMAIN CARD COMPONENT ============
   
-  serviceCard: ({ href, icon, label, target, modal }) => `
-    <div class="service-item">
+  serviceCard: ({ href, icon, label, target, modal, description, chips = [], cta, featured }) => `
+    <div class="service-item ${featured ? 'service-item--featured' : ''}">
       <a href="${href}" ${modal ? 'data-bs-toggle="modal"' : ''} 
-         ${target ? `target="${target}"` : ''} 
+         ${target ? `target="${target}" rel="noopener"` : ''} 
          class="service-card">
-        <i class="fa ${icon}"></i>
-        <h4>${label}</h4>
+        <i class="fa ${icon}" aria-hidden="true"></i>
+        <div class="service-body">
+          <h4>${label}</h4>
+          ${description ? `<p>${description}</p>` : ''}
+          <ul class="service-chips">${chips.map(chip => `<li>${chip}</li>`).join('')}</ul>
+          ${cta ? `<span class="service-cta">${cta} <i class="fa fa-arrow-right" aria-hidden="true"></i></span>` : ''}
+        </div>
         <span class="card-arrow" aria-hidden="true"></span>
       </a>
     </div>`,

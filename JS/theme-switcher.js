@@ -221,6 +221,37 @@ ready(function () {
     setTimeout(revealThemeSwitcher, 500);
   }
 
+  window.applyPortfolioTheme = function (button) {
+    if (!themeLink) return;
+    themeLink.setAttribute('href', button.getAttribute('data-theme'));
+
+    themeButtons.forEach(function(item) {
+      item.classList.remove('active');
+    });
+    button.classList.add('active');
+
+    var isDark = button.getAttribute('data-theme-bg') === 'dark';
+    var root = document.documentElement.style;
+    root.setProperty('--scrollbar-thumb', isDark ? '#fff' : '#000');
+    root.setProperty('--scrollbar-track', isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.05)');
+    root.setProperty('--contact-border', isDark ? '#fff' : '#000');
+    root.setProperty('--contrast-color', isDark ? '#000' : '#fff');
+    root.setProperty('--theme-pill-bg', isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)');
+    root.setProperty('--theme-pill-text', isDark ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.6)');
+    root.setProperty('--theme-swatch-border', isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)');
+    root.setProperty('--theme-swatch-hover', isDark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)');
+    root.setProperty('--theme-swatch-active', isDark ? '#000' : '#fff');
+    root.setProperty('--theme-swatch-glow', isDark ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.3)');
+
+    root.setProperty('--content-bg', isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)');
+    root.setProperty('--content-item-bg', isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)');
+    root.setProperty('--content-item-hover', isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)');
+    root.setProperty('--content-blockquote-bg', isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.025)');
+    root.setProperty('--nav-hover-bg', isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)');
+    root.setProperty('--nav-active-bg', isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)');
+    root.setProperty('--nav-border-color', isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)');
+  };
+
   themeButtons.forEach(function(button) {
     var currentTheme = themeLink ? themeLink.getAttribute('href') : '';
     if (button.getAttribute('data-theme') === currentTheme) {
@@ -263,33 +294,7 @@ ready(function () {
       }
 
       setTimeout(function() {
-        themeLink.setAttribute('href', newTheme);
-
-        themeButtons.forEach(function(item) {
-          item.classList.remove('active');
-        });
-        button.classList.add('active');
-
-        var isDark = button.getAttribute('data-theme-bg') === 'dark';
-        var root = document.documentElement.style;
-        root.setProperty('--scrollbar-thumb', isDark ? '#fff' : '#000');
-        root.setProperty('--scrollbar-track', isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.05)');
-        root.setProperty('--contact-border', isDark ? '#fff' : '#000');
-        root.setProperty('--contrast-color', isDark ? '#000' : '#fff');
-        root.setProperty('--theme-pill-bg', isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)');
-        root.setProperty('--theme-pill-text', isDark ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.6)');
-        root.setProperty('--theme-swatch-border', isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)');
-        root.setProperty('--theme-swatch-hover', isDark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)');
-        root.setProperty('--theme-swatch-active', isDark ? '#000' : '#fff');
-        root.setProperty('--theme-swatch-glow', isDark ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.3)');
-
-        root.setProperty('--content-bg', isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)');
-        root.setProperty('--content-item-bg', isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)');
-        root.setProperty('--content-item-hover', isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)');
-        root.setProperty('--content-blockquote-bg', isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.025)');
-        root.setProperty('--nav-hover-bg', isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)');
-        root.setProperty('--nav-active-bg', isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)');
-        root.setProperty('--nav-border-color', isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)');
+        window.applyPortfolioTheme(button);
 
         setTimeout(function() {
           if (overlay) overlay.classList.remove('active');

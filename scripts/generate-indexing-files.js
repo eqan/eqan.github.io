@@ -96,8 +96,11 @@ function buildProfileLinks(data) {
   return uniqBy(
     [
       ...(data.socials || []),
+      { label: 'YouTube', href: 'https://www.youtube.com/@eqanio' },
+      { label: 'Medium', href: 'https://medium.com/@eqan' },
+      { label: 'Personal page', href: `${SITE.url}personal.html` },
       ...(data.services || [])
-        .filter((item) => item.href && /^https?:\/\//.test(item.href))
+        .filter((item) => !item.featured && item.href && /^https?:\/\//.test(item.href))
         .map((item) => ({ label: item.label, href: item.href })),
       ...(data.contacts || [])
         .filter((item) => item.href && /^https?:\/\//.test(item.href))
@@ -193,6 +196,12 @@ function generateSitemap() {
     <lastmod>${SITE.lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${SITE.url}personal.html</loc>
+    <lastmod>${SITE.lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
 `;

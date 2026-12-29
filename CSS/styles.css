@@ -1097,48 +1097,56 @@ html { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scro
 .expertise-item .domain-card::after { display: none; }
 
 /* ============ SERVICES GRID ============ */
-.services-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
-@media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 400px) { .services-grid { grid-template-columns: 1fr; } }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.service-item { display: flex; }
+.service-item--featured { grid-column: 1 / -1; }
 
 .service-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.75rem;
   background: var(--content-bg);
-  text-align: center;
-  padding: 2.5rem 1.5rem;
   border: 2px solid var(--contact-border);
   border-radius: 20px;
-  transition: all 0.3s ease;
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
   position: relative;
-  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.service-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: var(--contact-border);
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-.service-card:hover::before { transform: scaleX(1); }
-.service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); text-decoration: none; color: inherit; }
-
-.service-card i {
-  font-size: 2.5rem;
-  display: block;
-  width: 70px; height: 70px; line-height: 70px;
-  margin: 0 auto 1.25rem;
+.service-card:hover,
+.service-card:focus-visible { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(0,0,0,0.14); color: inherit; text-decoration: none; }
+.service-card > i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  font-size: 1.5rem;
   background: var(--contact-border);
   color: var(--contrast-color);
-  border-radius: 50%;
-  transition: transform 0.3s ease;
+  border-radius: 16px;
 }
-.service-card:hover i { transform: scale(1.1); }
-.service-card h4 { font-size: 1.25rem; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+.service-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.service-card h4 { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem; letter-spacing: -0.5px; }
+.service-card p { font-size: 0.9rem; line-height: 1.55; margin: 0 0 1rem; }
+.service-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.service-chips li { padding: 0.2rem 0.65rem; border: 1px solid currentColor; border-radius: 50px; font-size: 0.7rem; font-weight: 700; }
+.service-cta { margin-top: auto; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+.service-cta i { margin-left: 0.35rem; transition: transform 0.25s ease; }
+.service-card:hover .service-cta i { transform: translateX(5px); }
+
+.service-item--featured .service-card { flex-direction: row; gap: 1.75rem; padding: 2.25rem; background: var(--contact-border); color: var(--contrast-color); }
+.service-item--featured .service-card > i { background: var(--contrast-color); color: var(--contact-border); }
+.service-item--featured h4 { font-size: 1.9rem; }
+.service-item--featured p { font-size: 1.05rem; }
+.service-item--featured .card-arrow { background: var(--contrast-color); }
+.service-item--featured .card-arrow::before { background: var(--contact-border); }
+
+@media (max-width: 991px) { .services-grid { grid-template-columns: 1fr; } }
+@media (max-width: 575px) { .service-item--featured .service-card { flex-direction: column; padding: 1.75rem; } }
+@media (prefers-reduced-motion: reduce) { .service-card, .service-cta i { transition: none; } }
 
 /* ============ PROJECTS — CONTROLS (FILTER + SORT) ============ */
 .projects-controls {

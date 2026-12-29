@@ -60,9 +60,10 @@ The site includes:
 ## Profiles
 
 - LinkedIn: https://www.linkedin.com/in/eqanahmad/
-- UI / UX: https://www.behance.net/eqanahmad
-- Medium: https://medium.com/@eqan
 - YouTube: https://www.youtube.com/@eqanio
+- Medium: https://medium.com/@eqan
+- Personal page: https://eqanahmad.com/personal.html
+- UI / UX: https://www.behance.net/eqanahmad
 - Resume: https://resume.eqanahmad.com
 - Strategy Call: https://meet.eqanahmad.com/
 

@@ -95,7 +95,8 @@
 
     function setActive(section) {
       if (!section || !section.id) return;
-      if (!navLinks.length) getNavLinks();
+      // The Personal page swaps the nav after first render, so drop stale links.
+      if (!navLinks.length || !navLinks[0].isConnected) getNavLinks();
       navLinks.forEach(function (link) {
         link.classList.toggle('active', link.getAttribute('href') === '#' + section.id);
       });
