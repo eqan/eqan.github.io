@@ -70,6 +70,8 @@ export default {
     if (body.length > MAX_BODY) return reply(413, 'Payload too large');
     let payload;
     try { payload = JSON.parse(body); } catch { return reply(400, 'Body is not JSON'); }
+    // The app's Test button sends made-up numbers, marked "test": true.
+    if (payload.test) return reply(200, 'Test received; nothing recorded');
     // In UTC, a day's start can fall on the previous date.
     if (payload.timezone === 'UTC') return reply(400, 'Set the time format in HC Webhook to Local time');
 
