@@ -79,15 +79,17 @@ const PERSONAL_DATA = {
 
   hobbies: [
     { title: 'Passionate about', items: [
-      { emoji: '🏏', label: 'Playing cricket' },
-      { emoji: '🏃', label: 'Marathon running' },
-      { emoji: '🥾', label: 'Hiking' },
-      { emoji: '🧳', label: 'Travelling' }
+      { icon: 'fa-trophy', label: 'Playing cricket' },
+      { icon: 'fa-road', label: 'Marathon running' },
+      { icon: 'fa-map-signs', label: 'Hiking' },
+      { icon: 'fa-plane', label: 'Travelling' }
     ] },
     { title: 'Love doing', items: [
-      { emoji: '🌱', label: 'Gardening' },
-      { emoji: '🏋️', label: 'Gym' },
-      { emoji: '🔧', label: 'Hardware tinkering' }
+      { icon: 'fa-leaf', label: 'Gardening' },
+      { icon: 'fa-heartbeat', label: 'Gym' },
+      { icon: 'fa-microchip', label: 'Hardware tinkering' },
+      { icon: 'fa-book', label: 'Reading books' },
+      { icon: 'fa-pencil', label: 'Writing books & blogs' }
     ] }
   ],
 

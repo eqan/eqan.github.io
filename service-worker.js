@@ -19,7 +19,7 @@
     './JS/personal-data.js',
     './JS/personal.js',
     './Font-Awesome/subset/font-awesome-subset.css',
-    './Font-Awesome/fonts/fontawesome-subset.woff2?v=20',
+    './Font-Awesome/fonts/fontawesome-subset.woff2?v=22',
     './Fonts/montserrat-latin.woff2',
     './JS/lib/bootstrap.bundle.min.js',
     './JS/init.js',

@@ -54,7 +54,8 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 /* Hobbies */
 .hobby-grid { display: grid; grid-template-columns: repeat(var(--columns), 1fr); gap: 1rem; list-style: none; margin: 0 0 2rem; padding: 0; }
 .hobby { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 140px; padding: 1.25rem; background: var(--content-bg); border: 2px solid var(--contact-border); border-radius: 20px; transition: transform 0.25s ease; }
-.hobby span { font-size: 2.5rem; line-height: 1; }
+.hobby > i { align-self: flex-start; width: 48px; height: 48px; line-height: 48px; font-size: 1.3rem; background: var(--contact-border); color: var(--contrast-color); border-radius: 50%; }
+.hobby-grid--primary .hobby > i { background: var(--contrast-color); color: var(--contact-border); }
 .hobby strong { font-size: 1rem; line-height: 1.25; }
 .hobby-grid--primary .hobby { background: var(--contact-border); color: var(--contrast-color); }
 .hobby:hover { transform: translateY(-4px) rotate(-1deg); }
@@ -199,3 +200,8 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 
 .mode-switch a { touch-action: manipulation; }
 .mode-switch a:active { opacity: 0.55; }
+
+/* An odd last hobby fills its row instead of sitting alone beside a gap. */
+@media (max-width: 991px) {
+  .hobby:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

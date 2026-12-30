@@ -69,7 +69,7 @@
   }
 
   function renderBooks() {
-    var shelves = [['Books', PERSONAL_DATA.books], ['Novels', PERSONAL_DATA.novels], ['On my list', PERSONAL_DATA.readingList, true]];
+    var shelves = [['Business books', PERSONAL_DATA.books], ['Novels', PERSONAL_DATA.novels], ['On my list', PERSONAL_DATA.readingList, true]];
     byId('books-container').innerHTML = shelves.map(function (shelf) {
       return '<h3 class="group-label">' + shelf[0] + '</h3>' +
         '<ul class="book-grid' + (shelf[2] ? ' book-grid--list' : '') + '">' + shelf[1].map(bookCover).join('') + '</ul>';
@@ -262,7 +262,7 @@
       return '<h3 class="group-label">' + esc(group.title) + '</h3>' +
         '<ul class="hobby-grid' + (index === 0 ? ' hobby-grid--primary' : '') + '" style="--columns:' + group.items.length + '">' +
         group.items.map(function (item) {
-          return '<li class="hobby"><span aria-hidden="true">' + item.emoji + '</span><strong>' + esc(item.label) + '</strong></li>';
+          return '<li class="hobby"><i class="fa ' + item.icon + '" aria-hidden="true"></i><strong>' + esc(item.label) + '</strong></li>';
         }).join('') + '</ul>';
     }).join('');
   }
