@@ -4,6 +4,12 @@
 
   var KEY = 'portfolio-theme';
 
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('.mode-switch a:not([aria-current])')) {
+      try { sessionStorage.setItem('mode-switched', '1'); } catch (err) {}
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     var saved;
     try { saved = sessionStorage.getItem(KEY); } catch (err) { return; }

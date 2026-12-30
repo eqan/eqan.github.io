@@ -238,3 +238,8 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 .switched .preview-themes { opacity: 1 !important; }
 /* Same for the sidebar menu: swap its entries with the cross-fade instead of flying them in again. */
 .switched .sections-nav-animated:before, .switched .sections-nav-animated .sections-nav-item { animation: none !important; transform: none !important; }
+
+/* Backup for when there is no page transition (unsupported browser, or one that skipped it). */
+@media (prefers-reduced-motion: no-preference) {
+  .mode-enter .content { animation: mode-in 0.45s ease-out both; }
+}
