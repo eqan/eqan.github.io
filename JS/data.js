@@ -230,6 +230,10 @@ const PORTFOLIO_DATA = {
       subtitle: 'A simulation-first autonomous inspection robot and a project-led field guide for learning the concepts, math and ROS 2 tooling behind it.',
       tags: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'URDF/Xacro', 'ros2_control', 'Nav2', 'SLAM Toolbox', 'Robotics'],
       link: 'https://github.com/eqan/Sentinel-R',
+      links: [
+        { label: 'Field guide', href: 'https://eqanahmad.com/Sentinel-R/' },
+        { label: 'View source', href: 'https://github.com/eqan/Sentinel-R' }
+      ],
       content: `
         <blockquote>
           <h3>Project Overview</h3>
@@ -247,7 +251,6 @@ const PORTFOLIO_DATA = {
         </ul>
         <h3>Planned Robot Stack</h3>
         <p>The roadmap targets URDF/Xacro, ros2_control, Gazebo Harmonic, SLAM Toolbox and Nav2. Planned packages separate robot description, simulation, control, state estimation, navigation, perception and inspection behavior.</p>
-        <p><a href="https://eqanahmad.com/Sentinel-R/" target="_blank" rel="noopener noreferrer">Open the Sentinel-R Field Guide <i class="fa fa-external-link"></i></a></p>
       `,
       images: [
         { src: './Assets/Sentinel-R-Field-Guide.png', alt: 'Sentinel-R Field Guide hero page' }
@@ -292,6 +295,11 @@ const PORTFOLIO_DATA = {
       subtitle: 'Motivated by the Unix philosophy of small, focused tools: one keyboard-first, tiling desktop on Arch and Artix Linux, Windows and macOS.',
       tags: ['Arch Linux', 'Artix', 'OpenRC', 'systemd', 'X11', 'dwm', 'Windows', 'komorebi', 'PowerShell', 'AutoHotkey', 'WezTerm', 'macOS', 'AeroSpace', 'Homebrew', 'zsh', 'Neovim', 'C', 'Shell'],
       link: 'https://github.com/eqan/linux-dotfiles',
+      links: [
+        { label: 'Linux source', href: 'https://github.com/eqan/linux-dotfiles' },
+        { label: 'Windows source', href: 'https://github.com/eqan/dotfiles-windows' },
+        { label: 'macOS source', href: 'https://github.com/eqan/macos-config' }
+      ],
       content: `
         <blockquote>
           <h3>Key Highlights</h3>
@@ -319,12 +327,6 @@ const PORTFOLIO_DATA = {
           <li>One install script that sets up <strong>Homebrew</strong> and packages from a Brewfile, backing up files before replacing them</li>
           <li>Tiles with <strong>AeroSpace</strong>, mirroring the Windows komorebi key bindings where macOS allows</li>
           <li>Keeps zsh, Neovim and lf configuration in the repository</li>
-        </ul>
-        <h3>Source</h3>
-        <ul>
-          <li><a href="https://github.com/eqan/linux-dotfiles" target="_blank" rel="noopener noreferrer">Linux setup <i class="fa fa-external-link"></i></a></li>
-          <li><a href="https://github.com/eqan/dotfiles-windows" target="_blank" rel="noopener noreferrer">Windows setup <i class="fa fa-external-link"></i></a></li>
-          <li><a href="https://github.com/eqan/macos-config" target="_blank" rel="noopener noreferrer">macOS setup <i class="fa fa-external-link"></i></a></li>
         </ul>
       `,
       images: [
@@ -567,12 +569,12 @@ const PORTFOLIO_DATA = {
         </ul>
       `,
       images: [
-        { src: './Assets/nuces-blocked-landing.webp', alt: 'Nuces Blocked Landing', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
-        { src: './Assets/nuces-blocked-add-certificates.webp', alt: 'Nuces Blocked Add Certificates', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing' },
-        { src: './Assets/nuces-blocked-manage-certificates.webp', alt: 'Nuces Blocked Manage Certificates', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
-        { src: './Assets/nuces-blocked-proposals.webp', alt: 'Nuces Blocked Proposals', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
-        { src: './Assets/nuces-blocked-user-profiles.webp', alt: 'Nuces Blocked User Profiles', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' },
-        { src: './Assets/nuces-blocked-academic-portfolios.webp', alt: 'Nuces Blocked Academic Portfolios', basis: '50%', link: 'https://nuces-blocked-frontend.vercel.app/nuces-blocked/landing/' }
+        { src: './Assets/nuces-blocked-landing.webp', alt: 'Nuces Blocked Landing', basis: '50%' },
+        { src: './Assets/nuces-blocked-add-certificates.webp', alt: 'Nuces Blocked Add Certificates', basis: '50%' },
+        { src: './Assets/nuces-blocked-manage-certificates.webp', alt: 'Nuces Blocked Manage Certificates', basis: '50%' },
+        { src: './Assets/nuces-blocked-proposals.webp', alt: 'Nuces Blocked Proposals', basis: '50%' },
+        { src: './Assets/nuces-blocked-user-profiles.webp', alt: 'Nuces Blocked User Profiles', basis: '50%' },
+        { src: './Assets/nuces-blocked-academic-portfolios.webp', alt: 'Nuces Blocked Academic Portfolios', basis: '50%' }
       ]
     },
     'modal-project-1': {
@@ -597,7 +599,7 @@ const PORTFOLIO_DATA = {
       </ul>
       <h2>Note</h2>
       <p>This project was built for educational purposes and has no relationship with Netflix or any other video streaming service.</p>`,
-      images: [{ src: './Assets/Netflix.webp', alt: 'Netflix', link: 'https://github.com/eqan/Netflix-In-CSharp' }]
+      images: [{ src: './Assets/Netflix.webp', alt: 'Netflix' }]
     },
     // 'modal-project-2': {
     //   title: 'Material Awesome',
@@ -619,7 +621,7 @@ const PORTFOLIO_DATA = {
     //     <li><strong>Lightweight stack</strong> — replaced heavier third-party utilities with Picom, policykit, clipboard, and lockscreen modules</li>
     //     <li><strong>Theme consistency</strong> — coordinated GTK/Qt styling so the environment felt cohesive rather than pieced together</li>
     //   </ul>`,
-    //   images: [{ src: './Assets/Material-Awesome.webp', alt: 'Material Awesome', link: 'https://github.com/eqan/material-awesome' }]
+    //   images: [{ src: './Assets/Material-Awesome.webp', alt: 'Material Awesome' }]
     // },
     // 'modal-project-3': {
     //   title: 'Instagram Re-Imagened',
@@ -642,7 +644,7 @@ const PORTFOLIO_DATA = {
     //       <li><strong>SQL-first product thinking</strong> — strengthened schema design and backend modeling instincts later reused in production .NET systems</li>
     //     </ul>
     //   `,
-    //   images: [{ src: './Assets/Instagram.webp', alt: 'Instagram', link: 'https://github.com/eqan/Instagram-ReImagened' }]
+    //   images: [{ src: './Assets/Instagram.webp', alt: 'Instagram' }]
     // },
     'modal-project-4': {
       title: 'BKrypt',
@@ -660,7 +662,7 @@ const PORTFOLIO_DATA = {
           <li>Smart Contracts seamless integeration using hardhat</li>
         </ul>
       </p>`,
-      images: [{ src: './Assets/BKrypt.webp', alt: 'BKrypt', link: 'https://github.com/eqan/BKrypt' }]
+      images: [{ src: './Assets/BKrypt.webp', alt: 'BKrypt' }]
     },
     'modal-project-5': {
       title: 'Starvation Analysis in Pakistan',
@@ -684,7 +686,7 @@ const PORTFOLIO_DATA = {
           <li><strong>Experimental modeling</strong> — distribution-based analysis using classical statistical approaches alongside forecasting</li>
         </ul>
       `,
-      images: [{ src: './Assets/Starvation-Predictor.webp', alt: 'Starvation Predictor', link: 'https://github.com/eqan/Starvation-Period-Analysis-And-Forecast' }]
+      images: [{ src: './Assets/Starvation-Predictor.webp', alt: 'Starvation Predictor' }]
     },
     'modal-project-6': {
       title: 'X-axis OS',
@@ -707,7 +709,7 @@ const PORTFOLIO_DATA = {
           <li><strong>Linux integration concepts</strong> — simulated app launching and virtual-memory behavior through a Glade-based interface</li>
         </ul>
       `,
-      images: [{ src: './Assets/OS-Simulator.webp', alt: 'OS Simulator', link: 'https://github.com/eqan/Xaxis-OS' }]
+      images: [{ src: './Assets/OS-Simulator.webp', alt: 'OS Simulator' }]
     },
     'modal-project-7': {
       title: 'Hangman',
@@ -722,7 +724,7 @@ const PORTFOLIO_DATA = {
           <li>Native support for linux derivatives.</li>
         </ul>
       </p>`,
-      images: [{ src: './Assets/Hangman.webp', alt: 'Hangman', link: 'https://github.com/eqan/Hangman-In-Shell' }]
+      images: [{ src: './Assets/Hangman.webp', alt: 'Hangman' }]
     },
     'modal-project-8': {
       title: 'IGI Predator',
@@ -745,7 +747,7 @@ const PORTFOLIO_DATA = {
           <li><strong>Reusable architecture</strong> — laid groundwork for future deep-learning detectors and mission-navigation extensions</li>
         </ul>
       `,
-      images: [{ src: './Assets/IGI-Predator.webp', alt: 'IGI Predator', link: 'https://github.com/eqan/Mini-AI-Projects/tree/main/1.%20IGI_Predator' }]
+      images: [{ src: './Assets/IGI-Predator.webp', alt: 'IGI Predator' }]
     },
     'modal-project-9': {
       title: 'Sneaker Ecommerce',
@@ -766,7 +768,7 @@ const PORTFOLIO_DATA = {
           <li>Local storage for access token storage and user session retention</li>
         </ul>
       </p>`,
-      images: [{ src: './Assets/Ecommerce-Store.webp', alt: 'Ecommerce Store', link: 'https://github.com/eqan/Sneaker-Ecommerce' }]
+      images: [{ src: './Assets/Ecommerce-Store.webp', alt: 'Ecommerce Store' }]
     }
   },
 
@@ -949,17 +951,17 @@ const PORTFOLIO_DATA = {
 
   // Programming profile links
   programmingProfiles: [
-    { href: 'http://github.com/eqan', icon: 'fa-github', label: 'GitHub' },
-    { href: 'https://neetcode.io/user/IonicBlaze749', icon: 'fa-code', label: 'NeetCode' },
-    { href: 'https://leetcode.com/eqan/', icon: 'fa-check-circle', label: 'LeetCode' },
-    { href: 'https://www.hackerrank.com/eqanahmad123?hr_r=1', icon: 'fa-terminal', label: 'HackerRank' }
+    { href: 'https://github.com/eqan', icon: 'fa-github', label: 'GitHub', note: 'Code and open-source projects' },
+    { href: 'https://neetcode.io/user/IonicBlaze749', icon: 'fa-code', label: 'NeetCode', note: 'Problem-solving progress' },
+    { href: 'https://leetcode.com/u/eqan/', icon: 'fa-check-circle', label: 'LeetCode', note: 'Algorithm practice' },
+    { href: 'https://www.hackerrank.com/eqanahmad123?hr_r=1', icon: 'fa-terminal', label: 'HackerRank', note: 'Coding challenges' }
   ],
 
   // Freelance profile links
   freelanceProfiles: [
-    { href: 'https://www.fiverr.com/eqanahmad', icon: 'fa-money', label: 'Fiverr' },
-    { href: 'https://www.upwork.com/freelancers/~0188fb01c513f66907', icon: 'fa-briefcase', label: 'Upwork' },
-    { href: 'https://www.toptal.com/resume/eqan-ahmad', icon: 'fa-diamond', label: 'Toptal' },
-    { href: 'http://consult.eqanahmad.com', icon: 'fa-user-md', label: 'Consultation' }
+    { href: 'https://www.fiverr.com/eqanahmad', icon: 'fa-money', label: 'Fiverr', note: 'Order a gig' },
+    { href: 'https://www.upwork.com/freelancers/~0188fb01c513f66907', icon: 'fa-briefcase', label: 'Upwork', note: 'Hire by the hour or per project' },
+    { href: 'https://www.toptal.com/resume/eqan-ahmad', icon: 'fa-diamond', label: 'Toptal', note: 'My Toptal resume' },
+    { href: 'https://consult.eqanahmad.com', icon: 'fa-user-md', label: 'Consultation', note: 'Talk it through before you hire', featured: true }
   ]
 };

@@ -1523,40 +1523,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scro
   .service-card .card-arrow { top: 12px; right: 12px; }
 }
 
-/* Upgrade existing profile-link-card arrow to match the new badge vocabulary */
-.profile-link-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1.5px solid var(--contact-border);
-  font-size: 0.7rem !important;
-  opacity: 0.55;
-  flex-shrink: 0;
-  transition: background-color 0.25s ease, color 0.25s ease,
-              border-color 0.25s ease, opacity 0.25s ease,
-              transform 0.25s ease;
-}
-.profile-link-card:hover .profile-link-arrow {
-  background: var(--contrast-color);
-  color: var(--contact-border);
-  border-color: var(--contrast-color);
-  opacity: 1;
-  transform: translateX(4px) rotate(-8deg);
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .card-arrow,
-  .profile-link-arrow { transition: none; }
-  .project-card:hover .card-arrow,
-  .service-card:hover .card-arrow,
-  .profile-link-card:hover .profile-link-arrow {
-    transform: none;
-  }
-}
 
 /* Skill Pills */
 .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-start; }
@@ -1609,8 +1575,9 @@ body.modal-open .preview-themes {
 .project-modal .modal-content {
   border-radius: 22px;
   overflow: hidden;
-  border: none;
-  background: var(--content-bg);
+  border: 2px solid var(--contact-border);
+  /* Solid theme colour with the usual tint, so the page doesn't show through. */
+  background: linear-gradient(var(--content-bg), var(--content-bg)), var(--page-bg);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
 }
 .project-modal .modal-body {
@@ -1691,9 +1658,6 @@ body.modal-open .preview-themes {
   line-height: 1.1;
   letter-spacing: -1px;
 }
-.project-title-link { text-decoration: none; color: inherit; }
-.project-title-link:hover { color: var(--contact-border); }
-.project-title-link .fa-external-link { font-size: 0.55em; opacity: 0.6; margin-left: 0.6rem; vertical-align: middle; }
 .project-modal-subtitle {
   font-size: 1.05rem;
   line-height: 1.6;
@@ -1731,6 +1695,9 @@ body.modal-open .preview-themes {
   text-decoration: none;
 }
 .project-modal-visit i { font-size: 0.85rem; }
+.project-modal-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.project-modal-visit.is-secondary, .project-modal-visit.is-secondary:hover { background: transparent; color: inherit; border: 2px solid var(--contact-border); }
+.project-modal-visit.is-secondary:hover { background: var(--content-item-hover); }
 
 /* Tech Tags Pills */
 .tech-tags-container {
@@ -1807,6 +1774,7 @@ body.modal-open .preview-themes {
   .project-modal-title { font-size: 1.55rem; }
   .project-modal-subtitle { font-size: 0.95rem; }
   .project-modal-meta-row { flex-direction: column; align-items: flex-start; }
+  .project-modal-links { width: 100%; flex-direction: column; }
   .project-modal-visit { width: 100%; justify-content: center; }
 }
 
@@ -2589,122 +2557,40 @@ body.modal-open .preview-themes {
   .about-stat-number { font-size: 1.75rem; }
 }
 
-/* ============ MODERN PROFILE MODAL ============ */
-.profile-modal-content {
-  background: var(--content-bg);
-  border: 3px solid var(--contact-border);
-  border-radius: 24px;
-  padding: 0;
-  position: relative;
-  max-width: 500px;
-  margin: 0 auto;
-  overflow: hidden;
-}
-.profile-modal-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  background: color-mix(in srgb, var(--contact-border) 25%, transparent);
-  color: inherit;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid color-mix(in srgb, var(--contact-border) 18%, transparent);
-}
-.profile-modal-topbar .modal-close {
-  border-color: currentColor;
-}
-.profile-modal-topbar .modal-close::before,
-.profile-modal-topbar .modal-close::after {
-  background: currentColor;
-}
-.profile-modal-topbar .modal-close:hover {
-  background: var(--contact-border);
-  color: var(--contrast-color);
-}
-.profile-modal-inner {
-  padding: 2.25rem 2.5rem 2.5rem;
-}
-.profile-modal-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.profile-modal-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.5px;
-}
-.profile-modal-subtitle {
-  font-size: 0.9rem;
-  opacity: 0.6;
-  margin: 0;
-}
-.profile-modal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
+/* ============ PROFILE DIALOGS (Programming, Freelance) ============ */
+/* Each theme's page colour, so the dialogs match it (the theme files set it on body only). */
+:root { --page-bg: #ffdb67; }
+:root:has(#theme[href$="black-white.css"]) { --page-bg: #000; }
+:root:has(#theme[href$="pink-black.css"]) { --page-bg: #f8a2d5; }
+:root:has(#theme[href$="blue-black.css"]) { --page-bg: #9fbbff; }
 
-.profile-link-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: transparent;
-  border: 2px solid var(--contact-border);
-  border-radius: 14px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.25s ease;
-}
-.profile-link-card:hover {
-  background: var(--contact-border);
-  color: var(--contrast-color);
-  transform: translateX(6px);
-  text-decoration: none;
-}
-.profile-link-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--contact-border);
-  color: var(--contrast-color);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  transition: all 0.25s ease;
-}
-.profile-link-card:hover .profile-link-icon {
-  background: var(--contrast-color);
-  color: var(--contact-border);
-}
-.profile-link-label {
-  flex: 1;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.profile-link-arrow {
-  font-size: 0.85rem;
-  opacity: 0.4;
-  transition: opacity 0.25s, transform 0.25s;
-}
-.profile-link-card:hover .profile-link-arrow {
-  opacity: 1;
-  transform: translateX(4px);
-}
+.profile-modal { background: rgba(0, 0, 0, 0.55); }
+.profile-modal .modal-dialog { max-width: 500px; }
+/* Solid, so the page behind never shows through the links. */
+.profile-modal-content { background: var(--page-bg); border: 2px solid var(--contact-border); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); }
+.profile-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 1rem; }
+.profile-modal-title { margin: 0 0 0.25rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; }
+.profile-modal-subtitle { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+.profile-modal .modal-close { flex-shrink: 0; }
+.profile-modal-body { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.25rem 1.25rem 1.25rem; }
 
+.profile-link-card { display: flex; align-items: center; gap: 1rem; min-height: 72px; padding: 0.85rem 1rem; background: var(--content-bg); border: 2px solid var(--contact-border); border-radius: 16px; color: inherit; text-decoration: none; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+.profile-link-card:hover, .profile-link-card.is-featured { background: var(--contact-border); color: var(--page-bg); text-decoration: none; }
+.profile-link-card:hover { color: var(--page-bg); transform: translateY(-2px); }
+.profile-link-card:hover .profile-link-icon, .profile-link-card.is-featured .profile-link-icon { background: var(--page-bg); color: var(--contact-border); }
+.profile-link-card:focus-visible { outline: 3px solid var(--contact-border); outline-offset: 2px; }
+.profile-link-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 42px; height: 42px; font-size: 1.1rem; background: var(--contact-border); color: var(--page-bg); border-radius: 12px; }
+.profile-link-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.profile-link-label { font-size: 1rem; font-weight: 800; }
+.profile-link-note { font-size: 0.82rem; opacity: 0.8; }
+.profile-link-arrow { font-size: 0.9rem; opacity: 0.7; }
+.profile-link-card:hover .profile-link-arrow { opacity: 1; }
+
+/* On phones the dialog is a sheet at the bottom, within reach of a thumb. */
 @media (max-width: 575px) {
-  .profile-modal-content { border-radius: 20px; }
-  .profile-modal-topbar { padding: 0.65rem 1rem; }
-  .profile-modal-inner { padding: 1.5rem 1.5rem 1.75rem; }
-  .profile-modal-title { font-size: 1.5rem; }
-  .profile-link-card { padding: 0.85rem 1rem; }
-  .profile-link-icon { width: 40px; height: 40px; font-size: 1rem; }
-  .profile-link-label { font-size: 1rem; }
+  .profile-modal .modal-dialog { align-items: flex-end; min-height: 100%; margin: 0; max-width: none; }
+  .profile-modal-content { border-radius: 24px 24px 0 0; border-width: 2px 0 0; }
+  .profile-modal-body { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 }
 
 /* ============ AVATAR DIALOG ============ */
@@ -2865,3 +2751,10 @@ body.project-image-dialog-open {
   }
   .project-image-dialog-caption { font-size: 0.84rem; }
 }
+
+/* Let the columns shrink to the dialog, so wide screenshots are not cut off on phones. */
+.project-modal-grid > * { min-width: 0; }
+@media (max-width: 991px) { .project-modal-grid { grid-template-columns: minmax(0, 1fr); } }
+/* The 320px minimum height forced a 16:10 gallery wider than a phone. */
+@media (max-width: 575px) { .project-gallery-slides { min-height: 0; } }
+.project-gallery, .project-gallery-viewport { min-width: 0; }

@@ -205,3 +205,36 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 @media (max-width: 991px) {
   .hobby:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Work <-> Personal: cross-fade, with the highlight sliding between the two labels.
+   Browsers without cross-page view transitions switch instantly, as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.mode-switch { view-transition-name: mode-switch; }
+.mode-switch a { position: relative; isolation: isolate; }
+.mode-switch a[href="./"] { view-transition-name: mode-work; }
+.mode-switch a[href="./personal.html"] { view-transition-name: mode-personal; }
+.mode-switch a[aria-current="page"] { background: none; }
+.mode-switch a[aria-current="page"]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; z-index: -1; border-radius: inherit; background: var(--contact-border); view-transition-name: mode-pill; }
+.preview-themes { view-transition-name: theme-picker; }
+
+::view-transition-group(*) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-group(mode-switch) { z-index: 1; }
+::view-transition-group(mode-pill) { z-index: 2; }
+/* The labels differ in width: stretch both pill snapshots so they don't ghost. */
+::view-transition-old(mode-pill), ::view-transition-new(mode-pill) { width: 100%; height: 100%; }
+::view-transition-group(mode-work), ::view-transition-group(mode-personal) { z-index: 3; }
+::view-transition-old(root) { animation: 0.18s ease-out both mode-out; }
+::view-transition-new(root) { animation: 0.3s ease-out 0.05s both mode-in; }
+@keyframes mode-out { to { opacity: 0; } }
+@keyframes mode-in { from { opacity: 0; } }
+
+/* The cross-fade already brings the hero in; don't animate it a second time. */
+.switched #section-01 .animation-translate, .switched #section-01 .animation-translate-overline { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* Arriving by a switch: the theme picker is already there, so it doesn't drop in again. */
+.switched .preview-themes, .switched .preview-themes .preview-theme { animation: none !important; }
+.switched .preview-themes { opacity: 1 !important; }
+/* Same for the sidebar menu: swap its entries with the cross-fade instead of flying them in again. */
+.switched .sections-nav-animated:before, .switched .sections-nav-animated .sections-nav-item { animation: none !important; transform: none !important; }

@@ -427,15 +427,14 @@ const Components = {
     return tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('');
   },
 
-  projectModal: (id, { title, subtitle, tags, content, images, link, dates, year }) => {
+  projectModal: (id, { title, subtitle, tags, content, images, link, links, dates, year }) => {
     const formattedTags = Components.formatTags(tags);
     const dateHtml = Components.dateMetaHtml(dates, year, 'project-modal-dates');
-    const linkHtml = link
-      ? `<a href="${link}" target="_blank" class="project-modal-visit"><i class="fa fa-external-link"></i><span>Visit project</span></a>`
+    // Each destination appears once, as a button that says where it goes. The first is the main one.
+    const actions = links || (link ? [{ href: link, label: /github\.com/.test(link) ? 'View source' : 'Visit site' }] : []);
+    const linkHtml = actions.length
+      ? `<div class="project-modal-links">${actions.map((action, index) => `<a href="${action.href}" target="_blank" rel="noopener" class="project-modal-visit${index ? ' is-secondary' : ''}"><i class="fa ${/github\.com/.test(action.href) ? 'fa-github' : 'fa-external-link'}" aria-hidden="true"></i><span>${action.label}</span></a>`).join('')}</div>`
       : '';
-    const titleHtml = link
-      ? `<a href="${link}" target="_blank" class="project-title-link"><h2 class="project-modal-title">${title} <i class="fa fa-external-link"></i></h2></a>`
-      : `<h2 class="project-modal-title">${title}</h2>`;
 
     return `
     <div id="${id}" class="modal fade project-modal" tabindex="-1" role="dialog" aria-labelledby="${id}-label" style="display: none" aria-hidden="true">
@@ -453,7 +452,7 @@ const Components = {
               <header class="project-modal-hero">
                 <span class="project-modal-eyebrow project-modal-eyebrow--inline">Project Case Study</span>
                 ${dateHtml}
-                ${titleHtml}
+                <h2 class="project-modal-title">${title}</h2>
                 <p class="project-modal-subtitle" id="${id}-label">${subtitle}</p>
                 <div class="project-modal-meta-row">
                   <div class="tech-tags-container">${formattedTags}</div>
@@ -637,32 +636,29 @@ const Components = {
 
   // ============ PROFILE MODAL COMPONENT ============
   
-  profileCard: ({ href, icon, label }) => `
-    <a href="${href}" target="_blank" class="profile-link-card">
-      <div class="profile-link-icon"><i class="fa ${icon}"></i></div>
-      <span class="profile-link-label">${label}</span>
-      <i class="fa fa-external-link profile-link-arrow"></i>
+  profileCard: ({ href, icon, label, note, featured }) => `
+    <a href="${href}" target="_blank" rel="noopener" class="profile-link-card${featured ? ' is-featured' : ''}">
+      <span class="profile-link-icon"><i class="fa ${icon}" aria-hidden="true"></i></span>
+      <span class="profile-link-text">
+        <span class="profile-link-label">${label}</span>
+        ${note ? `<span class="profile-link-note">${note}</span>` : ''}
+      </span>
+      <i class="fa fa-external-link profile-link-arrow" aria-hidden="true"></i>
     </a>`,
 
   profileModal: (id, title, profiles) => `
-    <div id="${id}" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal" style="display: none" aria-hidden="true">
+    <div id="${id}" class="modal fade profile-modal" tabindex="-1" role="dialog" aria-labelledby="${id}-title" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content profile-modal-content">
-          <div class="profile-modal-topbar">
-            <div class="project-modal-topbar-info">
-              <span class="project-modal-eyebrow">Profiles</span>
-              <span class="project-modal-topbar-title">${title}</span>
+          <div class="profile-modal-header">
+            <div>
+              <h2 class="profile-modal-title" id="${id}-title">${title}</h2>
+              <p class="profile-modal-subtitle">Each link opens in a new tab.</p>
             </div>
             <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <div class="profile-modal-inner">
-            <div class="profile-modal-header">
-              <h2 class="profile-modal-title">${title}</h2>
-              <p class="profile-modal-subtitle">Click to visit my profiles</p>
-            </div>
-            <div class="profile-modal-body">
-              ${profiles.map(Components.profileCard).join('')}
-            </div>
+          <div class="profile-modal-body">
+            ${profiles.map(Components.profileCard).join('')}
           </div>
         </div>
       </div>

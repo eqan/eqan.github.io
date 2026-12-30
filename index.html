@@ -25,15 +25,27 @@
       })(window, document, "clarity", "script", "hbem75z47m");
     }
   </script>
-  <link href="./CSS/theme-base.css" rel="stylesheet" />
+  <link href="./CSS/theme-base.css?v=48" rel="stylesheet" />
   <link href="./CSS/yellow-black.css" id="theme" rel="stylesheet" />
+  <!-- Before first paint: keep the chosen theme, and skip the hero entrance when switching Work/Personal. -->
+  <script>
+    try {
+      var theme = sessionStorage.getItem('portfolio-theme');
+      if (theme) document.getElementById('theme').setAttribute('href', theme);
+    } catch (e) {}
+    window.addEventListener('pagereveal', function (event) {
+      if (event.viewTransition) document.documentElement.classList.add('switched');
+    });
+  </script>
   <link rel="icon" type="image/webp" href="./Assets/avatar-favicon.webp" />
   <link rel="preload" href="./Fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./Font-Awesome/fonts/fontawesome-subset.woff2?v=22" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./Font-Awesome/subset/font-awesome-subset.css" />
-  <link href="./CSS/preview.css" rel="stylesheet" />
-  <link href="./CSS/styles.css" rel="stylesheet" />
-  <link href="./CSS/modes.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./Font-Awesome/subset/font-awesome-subset.css?v=48" />
+  <link href="./CSS/preview.css?v=48" rel="stylesheet" />
+  <link href="./CSS/styles.css?v=48" rel="stylesheet" />
+  <link href="./CSS/modes.css?v=48" rel="stylesheet" />
+  <!-- Hold the first paint until the scripts have filled the page in. -->
+  <link rel="expect" href="#page-ready" blocking="render" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eqanahmad.com/" />
   <meta property="og:title" content="Eqan Ahmad | Full Stack Software Engineer" />
@@ -496,21 +508,22 @@
       <div class="site-search-results" id="site-search-results"></div>
     </div>
   </div>
+<div id="page-ready" hidden></div>
 </body>
 
 <!-- Bootstrap 5 bundle includes Popper and does not require jQuery -->
-<script src="./JS/lib/bootstrap.bundle.min.js"></script>
+<script src="./JS/lib/bootstrap.bundle.min.js?v=48"></script>
 
 <!-- Site scripts -->
-<script src="./JS/init.js"></script>
-<script src="./JS/lazy-loader.js"></script>
-<script src="./JS/data.js"></script>
-<script src="./JS/components.js"></script>
-<script src="./JS/image-loading.js"></script>
-<script src="./JS/project-modal-gallery.js"></script>
-<script src="./JS/project-image-dialog.js"></script>
-<script src="./JS/theme-switcher.js"></script>
-<script src="./JS/mode.js"></script>
-<script src="./JS/holiday-loader.js"></script>
-<script src="./JS/sw-register.js"></script>
+<script src="./JS/init.js?v=48"></script>
+<script src="./JS/lazy-loader.js?v=48"></script>
+<script src="./JS/data.js?v=48"></script>
+<script src="./JS/components.js?v=48"></script>
+<script src="./JS/image-loading.js?v=48"></script>
+<script src="./JS/project-modal-gallery.js?v=48"></script>
+<script src="./JS/project-image-dialog.js?v=48"></script>
+<script src="./JS/theme-switcher.js?v=48"></script>
+<script src="./JS/mode.js?v=48"></script>
+<script src="./JS/holiday-loader.js?v=48"></script>
+<script src="./JS/sw-register.js?v=48"></script>
 </html>
