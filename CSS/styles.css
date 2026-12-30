@@ -2758,3 +2758,19 @@ body.project-image-dialog-open {
 /* The 320px minimum height forced a 16:10 gallery wider than a phone. */
 @media (max-width: 575px) { .project-gallery-slides { min-height: 0; } }
 .project-gallery, .project-gallery-viewport { min-width: 0; }
+
+/* On phones, project dialogs are bottom sheets like the profile dialogs. */
+@media (max-width: 575px) {
+  .project-modal { background: rgba(0, 0, 0, 0.55); overflow: hidden; }
+  .project-modal .modal-dialog { display: flex; align-items: flex-end; height: 100%; min-height: 0; margin: 0; max-width: none; }
+  .project-modal .modal-content { max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; border-width: 2px 0 0; }
+  /* The title bar stays put and the story scrolls under it. */
+  .project-modal-topbar { flex-shrink: 0; }
+  .project-modal .modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Both kinds of sheet slide up from the bottom edge. */
+@media (max-width: 575px) and (prefers-reduced-motion: no-preference) {
+  .profile-modal.fade .modal-dialog, .project-modal.fade .modal-dialog { transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+  .profile-modal.show .modal-dialog, .project-modal.show .modal-dialog { transform: none; }
+}
