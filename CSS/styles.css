@@ -2755,8 +2755,9 @@ body.project-image-dialog-open {
 /* Let the columns shrink to the dialog, so wide screenshots are not cut off on phones. */
 .project-modal-grid > * { min-width: 0; }
 @media (max-width: 991px) { .project-modal-grid { grid-template-columns: minmax(0, 1fr); } }
-/* The 320px minimum height forced a 16:10 gallery wider than a phone. */
-@media (max-width: 575px) { .project-gallery-slides { min-height: 0; } }
+/* A minimum height would force the 16:10 gallery wider than a phone, so there is none there.
+   Single-screenshot galleries have their own, more specific rule. */
+@media (max-width: 575px) { .project-gallery-slides, .gallery-single .project-gallery-slides { min-height: 0; width: 100%; } }
 .project-gallery, .project-gallery-viewport { min-width: 0; }
 
 /* On phones, project dialogs are bottom sheets like the profile dialogs. */
