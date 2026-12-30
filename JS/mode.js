@@ -4,7 +4,7 @@
 
   var KEY = 'portfolio-theme';
 
-  // On phones, and in Firefox, the highlight slides the moment a label is tapped, then the page changes.
+  // Below 1200px, and in Firefox, the highlight slides the moment a label is tapped, then the page changes.
   // Done here because not every browser animates across pages.
   var slides = [], tapped = null;
 
@@ -34,7 +34,7 @@
     // Also at any width in Firefox, whose support varies, and in browsers without page transitions.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var firefox = window.CSS && CSS.supports('-moz-appearance', 'none');
-    if (!firefox && 'onpagereveal' in window && !window.matchMedia('(max-width: 767px)').matches) return;
+    if (!firefox && 'onpagereveal' in window && !window.matchMedia('(max-width: 1199px)').matches) return;
     event.preventDefault();
     if (!tapped) slide(link);
   });

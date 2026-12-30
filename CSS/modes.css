@@ -24,7 +24,8 @@
   color: var(--contrast-color);
 }
 body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
-@media (max-width: 767px) {
+/* Below 1200px the menu button takes the top-left corner, so the switch moves to the bottom. */
+@media (max-width: 1199px) {
   .mode-switch { top: auto; bottom: 1rem; left: auto; right: 0.75rem; background: var(--contrast-color); }
   /* Thumb-sized targets. */
   .mode-switch a { padding: 0.95rem 1.2rem; }
@@ -242,4 +243,9 @@ body.modal-open .mode-switch { opacity: 0; pointer-events: none; }
 /* Backup for when there is no page transition (unsupported browser, or one that skipped it). */
 @media (prefers-reduced-motion: no-preference) {
   .mode-enter .content { animation: mode-in 0.45s ease-out both; }
+}
+
+/* The side menu ends above the switch and scrolls inside, instead of running off the screen. */
+@media (max-width: 1199px) {
+  .sections-nav-container { top: 5rem; bottom: 5.5rem; height: auto !important; max-height: none !important; overflow-y: auto; overscroll-behavior: contain; }
 }
