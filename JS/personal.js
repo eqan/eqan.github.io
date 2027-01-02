@@ -283,8 +283,8 @@
       return '<li class="stop' + (next ? ' stop--next' : '') + '"><span class="stop-stamp" aria-hidden="true">' + country.flag + '</span>' +
         '<strong>' + esc(country.name) + '</strong><small>' + (next ? 'Next stop' : 'Explored') + '</small></li>';
     };
-    byId('travel-container').innerHTML = '<div class="personal-card"><ol class="route" style="--stops:' + (c.explored.length + 1) + '">' +
-      c.explored.map(function (country) { return stop(country); }).join('') + stop(c.next, true) + '</ol></div>';
+    byId('travel-container').innerHTML = '<div class="personal-card"><ol class="route" style="--stops:' + (c.explored.length + (c.next ? 1 : 0)) + '">' +
+      c.explored.map(function (country) { return stop(country); }).join('') + (c.next ? stop(c.next, true) : '') + '</ol></div>';
   }
 
   function renderBlog() {

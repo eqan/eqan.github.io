@@ -107,8 +107,9 @@ const PERSONAL_DATA = {
       { flag: '🇫🇷', name: 'France' },
       { flag: '🇵🇰', name: 'Pakistan' },
       { flag: '🇲🇾', name: 'Malaysia' },
-      { flag: '🇮🇳', name: 'India' }
+      { flag: '🇮🇳', name: 'India' },
+      { flag: '🇳🇱', name: 'Netherlands' }
     ],
-    next: { flag: '🇳🇱', name: 'Netherlands' }
+    next: null // e.g. { flag: '🇯🇵', name: 'Japan' }
   }
 };
